@@ -37,6 +37,7 @@ button, button>* {
 }
 
 #energy_container {
+    position: relative; /* anchors #engine_info */
     padding: 10px;
     border: 2px dotted;
     margin: auto;
@@ -49,6 +50,51 @@ button, button>* {
 
 #energy_container > * {
     margin: auto;
+}
+
+#energy_container > #engine_info {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 6;
+    width: 18px;
+    height: 18px;
+    border: 1px solid gray;
+    border-radius: 50%;
+    font-size: 12px;
+    line-height: 18px;
+    text-align: center;
+    color: gray;
+    cursor: help;
+}
+
+#engine_info:hover,
+#engine_info:focus {
+    border-color: #4CAF50;
+    color: #4CAF50;
+    outline: none;
+}
+
+/* opens down and to the left: #energy_container clips anything that pokes out of it */
+#engine_info > .hover_hint {
+    top: calc(100% + 4px);
+    bottom: auto;
+    left: auto;
+    right: 0;
+    transform: none;
+    width: max-content;
+    max-width: 440px;
+    padding: 4px 8px;
+    white-space: normal;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.4;
+    color: white;
+}
+
+#engine_info:hover > .hover_hint,
+#engine_info:focus > .hover_hint {
+    display: block;
 }
 
 #main_buttons {
