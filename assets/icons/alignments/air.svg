@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square">
+  <title>Air</title>
+  <defs><linearGradient id="g_air" gradientUnits="userSpaceOnUse" x1="32" y1="6" x2="32" y2="58"><stop offset="0" stop-color="#b4e0ff"/><stop offset="1" stop-color="#4a8fe8"/></linearGradient></defs>
+  <rect x="4" y="4" width="56" height="56" stroke="url(#g_air)" stroke-opacity="0.35"/>
+  <path d="M12 22 L25.33 12 L38.67 22 L52 12" stroke="url(#g_air)"/>
+  <path d="M12 37 L25.33 27 L38.67 37 L52 27" stroke="url(#g_air)"/>
+  <path d="M12 52 L25.33 42 L38.67 52 L52 42" stroke="url(#g_air)"/>
+  <g fill="url(#g_air)" stroke="none">
+    <rect x="10.5" y="20.5" width="3" height="3"/>
+    <rect x="23.83" y="10.5" width="3" height="3"/>
+    <rect x="37.17" y="20.5" width="3" height="3"/>
+    <rect x="50.5" y="10.5" width="3" height="3"/>
+    <rect x="10.5" y="35.5" width="3" height="3"/>
+    <rect x="23.83" y="25.5" width="3" height="3"/>
+    <rect x="37.17" y="35.5" width="3" height="3"/>
+    <rect x="50.5" y="25.5" width="3" height="3"/>
+    <rect x="10.5" y="50.5" width="3" height="3"/>
+    <rect x="23.83" y="40.5" width="3" height="3"/>
+    <rect x="37.17" y="50.5" width="3" height="3"/>
+    <rect x="50.5" y="40.5" width="3" height="3"/>
+  </g>
+</svg>

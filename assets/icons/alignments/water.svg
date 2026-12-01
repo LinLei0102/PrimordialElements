@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square">
+  <title>Water</title>
+  <defs><linearGradient id="g_water" gradientUnits="userSpaceOnUse" x1="32" y1="6" x2="32" y2="58"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#2a3fe0"/></linearGradient></defs>
+  <rect x="4" y="4" width="56" height="56" stroke="url(#g_water)" stroke-opacity="0.35"/>
+  <path d="M32 10 L43 28 L46 38 L41 48 L32 53 L23 48 L18 38 L21 28 Z" fill="url(#g_water)" fill-opacity="0.14" stroke="none"/>
+  <path d="M32 10 L43 28 L46 38 L41 48 L32 53 L23 48 L18 38 L21 28 Z" stroke="url(#g_water)"/>
+  <path d="M21 38 L26.5 34 L32 38 L37.5 34 L43 38" stroke="url(#g_water)"/>
+  <path d="M32 10 L32 53 M21 28 L43 28" stroke="url(#g_water)" stroke-width="1" stroke-opacity="0.6"/>
+  <path d="M25 45 L28.5 42 L32 45 L35.5 42 L39 45" stroke="url(#g_water)" stroke-width="1" stroke-opacity="0.6"/>
+  <g fill="url(#g_water)" stroke="none">
+    <rect x="30.5" y="8.5" width="3" height="3"/>
+    <rect x="41.5" y="26.5" width="3" height="3"/>
+    <rect x="44.5" y="36.5" width="3" height="3"/>
+    <rect x="39.5" y="46.5" width="3" height="3"/>
+    <rect x="30.5" y="51.5" width="3" height="3"/>
+    <rect x="21.5" y="46.5" width="3" height="3"/>
+    <rect x="16.5" y="36.5" width="3" height="3"/>
+    <rect x="19.5" y="26.5" width="3" height="3"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 48 48" width="48" height="48" fill="none" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square">
+  <title>Earth</title>
+  <!-- earth.svg without its square frame, cropped to the symbol -->
+  <defs><linearGradient id="g_earth" gradientUnits="userSpaceOnUse" x1="32" y1="6" x2="32" y2="58"><stop offset="0" stop-color="#bff056"/><stop offset="1" stop-color="#4aa00f"/></linearGradient></defs>
+  <path d="M32 10 L51 21 L51 43 L32 54 L13 43 L13 21 Z" fill="url(#g_earth)" fill-opacity="0.14" stroke="none"/>
+  <path d="M32 10 L51 21 L51 43 L32 54 L13 43 L13 21 Z" stroke="url(#g_earth)"/>
+  <path d="M32 32 L13 21 M32 32 L51 21 M32 32 L32 54" stroke="url(#g_earth)"/>
+  <path d="M32 10 L32 32 M13 21 L51 21 M22.5 37.5 L22.5 48.5 M41.5 37.5 L41.5 48.5" stroke="url(#g_earth)" stroke-width="1" stroke-opacity="0.6"/>
+  <g fill="url(#g_earth)" stroke="none">
+    <rect x="30.5" y="8.5" width="3" height="3"/>
+    <rect x="49.5" y="19.5" width="3" height="3"/>
+    <rect x="49.5" y="41.5" width="3" height="3"/>
+    <rect x="30.5" y="52.5" width="3" height="3"/>
+    <rect x="11.5" y="41.5" width="3" height="3"/>
+    <rect x="11.5" y="19.5" width="3" height="3"/>
+    <rect x="30.5" y="30.5" width="3" height="3"/>
+  </g>
+</svg>

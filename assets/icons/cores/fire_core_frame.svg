@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <title>Fire core frame</title>
+  <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="64" y1="4" x2="64" y2="124"><stop offset="0" stop-color="#ffb04a"/><stop offset="1" stop-color="#ff4a1a"/></linearGradient></defs>
+  <path d="M119.43 86.96 L86.96 119.43 L41.04 119.43 L8.57 86.96 L8.57 41.04 L41.04 8.57 L86.96 8.57 L119.43 41.04Z M111 64 A47 47 0 1 0 17 64 A47 47 0 1 0 111 64Z" fill="#070707" fill-opacity="0.9" fill-rule="evenodd"/>
+  <path d="M119.43 86.96 L86.96 119.43 L41.04 119.43 L8.57 86.96 L8.57 41.04 L41.04 8.57 L86.96 8.57 L119.43 41.04Z M111 64 A47 47 0 1 0 17 64 A47 47 0 1 0 111 64Z" fill="url(#g)" fill-opacity="0.12" fill-rule="evenodd"/>
+  <path d="M119.43 86.96 L86.96 119.43 L41.04 119.43 L8.57 86.96 L8.57 41.04 L41.04 8.57 L86.96 8.57 L119.43 41.04Z" stroke="url(#g)" stroke-width="2.5" fill="none" stroke-linejoin="miter"/>
+  <path d="M114.35 84.86 L84.86 114.35 L43.14 114.35 L13.65 84.86 L13.65 43.14 L43.14 13.65 L84.86 13.65 L114.35 43.14Z" stroke="url(#g)" stroke-width="1" stroke-opacity="0.45" fill="none"/>
+  <path d="M112.80 64.00L118.43 64.00 M98.51 98.51L102.49 102.49 M64.00 112.80L64.00 118.43 M29.49 98.51L25.51 102.49 M15.20 64.00L9.57 64.00 M29.49 29.49L25.51 25.51 M64.00 15.20L64.00 9.57 M98.51 29.49L102.49 25.51" stroke="url(#g)" stroke-width="1.5" stroke-opacity="0.75" stroke-linecap="square"/>
+  <path d="M114.35 84.86L109.73 82.94 M84.86 114.35L82.94 109.73 M43.14 114.35L45.06 109.73 M13.65 84.86L18.27 82.94 M13.65 43.14L18.27 45.06 M43.14 13.65L45.06 18.27 M84.86 13.65L82.94 18.27 M114.35 43.14L109.73 45.06" stroke="url(#g)" stroke-width="1" stroke-opacity="0.45"/>
+  <circle cx="64" cy="64" r="48" stroke="url(#g)" stroke-width="2" fill="none"/>
+  <g fill="url(#g)"><rect x="117.18" y="84.71" width="4.5" height="4.5"/><rect x="84.71" y="117.18" width="4.5" height="4.5"/><rect x="38.79" y="117.18" width="4.5" height="4.5"/><rect x="6.32" y="84.71" width="4.5" height="4.5"/><rect x="6.32" y="38.79" width="4.5" height="4.5"/><rect x="38.79" y="6.32" width="4.5" height="4.5"/><rect x="84.71" y="6.32" width="4.5" height="4.5"/><rect x="117.18" y="38.79" width="4.5" height="4.5"/></g>
+</svg>
