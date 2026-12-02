@@ -12,12 +12,12 @@ const core_formula_element = document.getElementById("core_formula");
 const core_frame_holder_element = document.getElementById("core_frame_holder");
 const CORE_FRAME_DIR = "assets/icons/cores/";
 const CORE_CAPACITY = 5e4;
-const AIR_CORE_BASE_PER_SEC = 10;
+const AIR_CORE_BASE_PER_SEC = 20;
 const AIR_CORE_PER_TICK = 0.5;
-const EARTH_CORE_BASE_PER_SEC = 10;
+const EARTH_CORE_BASE_PER_SEC = 20;
 const EARTH_CORE_PER_CRYSTAL = 0.4;
-// 25 × (1 + current Elemental Essence / 20K)^0.6
-const WATER_CORE_BASE_PER_SEC = 25;
+// 20 × (1 + current Elemental Essence / 20K)^0.6
+const WATER_CORE_BASE_PER_SEC = 20;
 const WATER_CORE_SCALE = 2e4;
 const WATER_CORE_EXPONENT = 0.6;
 const get_water_core_per_sec = () => WATER_CORE_BASE_PER_SEC * Math.pow(1 + player.core_fill / WATER_CORE_SCALE, WATER_CORE_EXPONENT);

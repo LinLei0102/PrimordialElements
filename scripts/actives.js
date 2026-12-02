@@ -83,6 +83,7 @@ function render_actives_core() {
     actives_core.discharge_element.hidden = !is_unleash_available();
     if (!actives_core.discharge_element.hidden) {
         actives_core.discharge_button.classList.toggle("is_held", is_unleash_held);
+        actives_core.discharge_button.disabled = !can_unleash() && !is_unleash_held;
         set_html_if_changed(actives_core.unleash_text_element, get_unleash_text());
     }
 }

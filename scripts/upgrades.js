@@ -79,8 +79,8 @@ const runic_upgrades = {
     ),
     "up006": new Upgrade(
         "Defragmentation",
-        () => `Divide requirements for next ${shard_icon()}<br> and Power, crystal and ticks/sec upgrade costs<br>` +
-            (has_remnant_upgrade("expand_3") ? `and rune level up requirements<br>` : ``) + ` by ` +
+        () => `Requirements for next ${shard_icon()},<br>Power, crystal and ticks/sec upgrade costs` +
+            (has_remnant_upgrade("expand_3") ? `,<br>and rune level up requirements` : ``) + `<br>are divided by ` +
             // the same value as get_defrag_multiplier, shown before it's bought too
             `${format_number(1 + (20 + 2 * ["fire", "earth", "air", "water"].reduce((sum, rune) => sum + rune_level(rune), 0)) / 100, 2)}`,
         [new ResourceRequirement("Energy", 2e6)],

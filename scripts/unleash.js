@@ -28,16 +28,21 @@ const unleash_button = document.getElementById("unleash_button");
 const unleash_text_element = document.getElementById("unleash_text");
 let is_unleash_held = false;
 
+const UNLEASH_MIN_ESSENCE = 1000;
 const is_unleash_available = () => Boolean(player.alignment);
+const can_unleash = () => is_unleash_available() && player.core_fill >= UNLEASH_MIN_ESSENCE;
+
+const UNLEASH_HINT = `Hold to pour Elemental Essence into the realm<br>` +
+    `Pours ${UNLEASH_POUR_PER_SEC * 100}% of your current Elemental Essence per second`;
+const UNLEASH_LOCKED_HINT = `Reach ${format_number(UNLEASH_MIN_ESSENCE)} Essence first`;
 
 // no hint in the actives panel: its scrolling list would clip it
 function setup_unleash_button(button, has_hint = true) {
     if (has_hint) {
-        button.insertAdjacentHTML("beforeend", `<span class="hover_hint">Hold to pour Elemental Essence into the realm<br>` +
-            `Pours ${UNLEASH_POUR_PER_SEC * 100}% of your current Elemental Essence per second</span>`);
+        button.insertAdjacentHTML("beforeend", `<span class="hover_hint unleash_hint">${UNLEASH_HINT}</span>`);
     }
-    button.addEventListener("mousedown", () => { is_unleash_held = is_unleash_available(); });
-    button.addEventListener("touchstart", () => { is_unleash_held = is_unleash_available(); });
+    button.addEventListener("mousedown", () => { is_unleash_held = can_unleash(); });
+    button.addEventListener("touchstart", () => { is_unleash_held = can_unleash(); });
     for (const event_name of ["mouseup", "mouseleave", "touchend", "touchcancel"]) {
         button.addEventListener(event_name, () => { is_unleash_held = false; });
     }
@@ -245,5 +250,7 @@ function unleash_render() {
         return;
     }
     unleash_button.classList.toggle("is_held", is_unleash_held);
+    unleash_button.disabled = !can_unleash() && !is_unleash_held;
+    set_html_if_changed(unleash_button.querySelector(".unleash_hint"), unleash_button.disabled ? UNLEASH_LOCKED_HINT : UNLEASH_HINT);
     set_html_if_changed(unleash_text_element, get_unleash_text(true));
 }
