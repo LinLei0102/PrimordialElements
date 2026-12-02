@@ -37,7 +37,7 @@ const UNLEASH_HINT = `Hold to pour Elemental Essence into the realm<br>` +
 const UNLEASH_LOCKED_HINT = `Reach ${format_number(UNLEASH_MIN_ESSENCE)} Essence first`;
 
 // no hint in the actives panel: its scrolling list would clip it
-function setup_unleash_button(button, has_hint = true) {
+function setup_unleash_button(button, has_hint = true, allow_mouseover = true) {
     if (has_hint) {
         button.insertAdjacentHTML("beforeend", `<span class="hover_hint unleash_hint">${UNLEASH_HINT}</span>`);
     }
@@ -46,9 +46,12 @@ function setup_unleash_button(button, has_hint = true) {
     for (const event_name of ["mouseup", "mouseleave", "touchend", "touchcancel"]) {
         button.addEventListener(event_name, () => { is_unleash_held = false; });
     }
+    if (allow_mouseover) {
+        add_mouseover_hold(button, () => { is_unleash_held = can_unleash(); }, () => { is_unleash_held = false; });
+    }
 }
 setup_unleash_button(unleash_button);
-setup_unleash_button(document.getElementById("elemental_core"), false);
+setup_unleash_button(document.getElementById("elemental_core"), false, false);
 
 const get_unleashed_units = () => player.unleashed / UNLEASH_SCALE;
 

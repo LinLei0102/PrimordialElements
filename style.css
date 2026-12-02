@@ -2392,7 +2392,8 @@ html.cataclysm_anim_playing #main_tabs {
     margin: 5px;
 }
 
-#skip_offline_setting {
+#skip_offline_setting,
+#mouseover_mode_setting {
     display: block;
     margin: 10px auto;
     cursor: pointer;

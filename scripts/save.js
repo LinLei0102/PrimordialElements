@@ -24,6 +24,25 @@ skip_offline_checkbox.onchange = () => {
     catch (error) {}
 };
 
+const MOUSEOVER_MODE_KEY = "primordial_elements_mouseover_mode";
+const mouseover_mode_checkbox = document.getElementById("mouseover_mode_checkbox");
+let is_mouseover_mode = false;
+try {
+    is_mouseover_mode = localStorage.getItem(MOUSEOVER_MODE_KEY) === "1";
+}
+catch (error) {}
+mouseover_mode_checkbox.checked = is_mouseover_mode;
+mouseover_mode_checkbox.onchange = () => {
+    is_mouseover_mode = mouseover_mode_checkbox.checked;
+    if (!is_mouseover_mode) {
+        mouseover_hold_stops.forEach(stop => stop());
+    }
+    try {
+        localStorage.setItem(MOUSEOVER_MODE_KEY, is_mouseover_mode ? "1" : "0");
+    }
+    catch (error) {}
+};
+
 function capture_engine_state() {
     player.engine_state = {
         generator_speed: generator_speed,

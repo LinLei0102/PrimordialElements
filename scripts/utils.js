@@ -187,6 +187,33 @@ function set_buy_button(button, buy) {
     };
 }
 
+const mouseover_hold_stops = [];
+
+// Mouseover mode: hovering holds. Call after the element's own hold listeners, so a click's mouseup re-holds
+function add_mouseover_hold(element, start, stop) {
+    mouseover_hold_stops.push(stop);
+    element.addEventListener("mouseenter", () => {
+        if (is_mouseover_mode) {
+            start();
+        }
+    });
+    element.addEventListener("mouseleave", () => {
+        if (is_mouseover_mode) {
+            stop();
+        }
+    });
+    const on_mouseup = () => {
+        if (!element.isConnected) {
+            window.removeEventListener("mouseup", on_mouseup); // the actives panel rebuilds its Unleash button
+            return;
+        }
+        if (is_mouseover_mode && element.matches(":hover")) {
+            start();
+        }
+    };
+    window.addEventListener("mouseup", on_mouseup);
+}
+
 function hide_element(element) {
     element.style.opacity = 0;
     element.style.visibility = "hidden";

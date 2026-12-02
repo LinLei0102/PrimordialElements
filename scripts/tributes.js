@@ -203,6 +203,7 @@ const tribute_cards = TRIBUTE_REQUIREMENTS.map((requirement, index) => {
     for (const event_name of ["mouseup", "mouseleave", "touchend", "touchcancel"]) {
         element.addEventListener(event_name, () => { held_tribute_index = null; });
     }
+    add_mouseover_hold(element, () => { held_tribute_index = index; }, () => { held_tribute_index = null; });
     element.addEventListener("animationend", event => {
         if (event.animationName === "tribute_complete_trace") {
             element.classList.remove("just_completed");

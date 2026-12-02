@@ -435,6 +435,7 @@ window.addEventListener("blur", button_is_not_held, false);
 farm_button.addEventListener("touchstart", button_is_held, false);
 window.addEventListener("touchend", button_is_not_held, false);
 window.addEventListener("touchcancel", button_is_not_held, false);
+add_mouseover_hold(farm_button, button_is_held, button_is_not_held);
 
 farm_speed_element.style.visibility = "hidden";
 

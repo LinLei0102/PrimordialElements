@@ -824,6 +824,7 @@ for (const rune_object of Object.values(all_runes)) {
 
     element.addEventListener("touchstart", channel_rune, false);
     element.addEventListener("touchend", stop_channeling_rune, false);
+    add_mouseover_hold(element, channel_rune, stop_channeling_rune);
 
     // Runic Literacy: right-click picks the studied rune
     element.addEventListener("contextmenu", event => {
