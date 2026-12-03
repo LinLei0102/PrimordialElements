@@ -111,7 +111,7 @@ const get_air_feed_per_sec = L => AIR_LV1_EFFECT_PER_SHARD * player.empty_shards
 function get_rune_exp_multiplier(rune_name) {
     return get_earth_focus_exp_multiplier(rune_name) * get_tribute_exp_multiplier(rune_name) * get_runic_expansion_multiplier() * get_feat_exp_multiplier(rune_name) * get_stone_carving_multiplier() * get_smelting_multiplier()
         * get_learn_1_exp_multiplier() * get_tailwind_exp_multiplier() * get_focus_exp_multiplier()
-        * get_research_unleash_exp_multiplier();
+        * get_research_unleash_exp_multiplier() * get_shard_rune_exp_multiplier(rune_name);
 }
 
 function get_rune_exp_value(base, rune_name, factors = []) {

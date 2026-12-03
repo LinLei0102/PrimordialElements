@@ -15,6 +15,9 @@ const get_water_shard_capacity_multiplier = () => 1 + WATER_SHARD_PERCENT_PER / 
 const get_air_shard_speed_multiplier = () => get_shard_percent_multiplier("air");
 const get_earth_shard_free_crystals = () => EARTH_SHARD_FREE_CRYSTALS * get_shard_count("earth");
 
+const SHARD_RUNE_EXP_BASE = 1.2;
+const get_shard_rune_exp_multiplier = name => Math.pow(SHARD_RUNE_EXP_BASE, get_shard_count(name));
+
 const SHARD_BONUS_TEXTS = {
     fire: {per: SHARD_PERCENT_PER, unit: "%", label: "Core Essence/sec"},
     earth: {per: EARTH_SHARD_FREE_CRYSTALS, unit: "", label: "free crystals"},
@@ -24,21 +27,25 @@ const SHARD_BONUS_TEXTS = {
 
 function get_shard_bonus_text_html(name) {
     const bonus = SHARD_BONUS_TEXTS[name];
-    return `${elemental_shard_icon(name)}: +${bonus.per * get_shard_count(name)}${bonus.unit} ${bonus.label}`;
+    return `${elemental_shard_icon(name)}: +${bonus.per * get_shard_count(name)}${bonus.unit} ${bonus.label}, ×${format_number(get_shard_rune_exp_multiplier(name), 2)} ${rune_icon(name)} exp`;
 }
 
 function get_shard_bonus_bracket_html(name) {
     const bonus = SHARD_BONUS_TEXTS[name];
-    return `[${elemental_shard_icon(name)} × ${bonus.per}${bonus.unit}]`;
+    return `[${elemental_shard_icon(name)} × ${bonus.per}${bonus.unit}, ${SHARD_RUNE_EXP_BASE}^${elemental_shard_icon(name)}]`;
 }
 
+// top bar popup: one effect per line, each with its own formula
 function get_shard_bonus_html(name) {
-    return `${get_shard_bonus_text_html(name)} ${get_shard_bonus_bracket_html(name)}`;
+    const bonus = SHARD_BONUS_TEXTS[name];
+    const icon = elemental_shard_icon(name);
+    return `${icon}: +${bonus.per * get_shard_count(name)}${bonus.unit} ${bonus.label} [${icon} × ${bonus.per}${bonus.unit}]`
+        + `<br>×${format_number(get_shard_rune_exp_multiplier(name), 2)} ${rune_icon(name)} exp [${SHARD_RUNE_EXP_BASE}^${icon}]`;
 }
 
 function get_shard_scaling_html(name) {
     const bonus = SHARD_BONUS_TEXTS[name];
-    return `+${bonus.per} × ${elemental_shard_icon(name)}${bonus.unit} ${bonus.label}`;
+    return `+${bonus.per} × ${elemental_shard_icon(name)}${bonus.unit} ${bonus.label}, ×${SHARD_RUNE_EXP_BASE}^${elemental_shard_icon(name)} ${rune_icon(name)} exp`;
 }
 
 let last_shard_bonus_html = null;
