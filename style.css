@@ -103,10 +103,11 @@ button, button>* {
 
 /* 3 columns; the equal side columns keep the middle one dead centre:
    row 1: _ | Energy | _
-   row 2: _ | Focus Engine | power label
-   row 3: +1 max ticks/sec | ticks/sec | power upgrade button
-   row 4: +0.1 min ticks/sec | _ | Buy max */
+   row 2: _ | Focus Engine | _
+   row 3: Max Speed | ticks/sec | Power
+   row 4: Acceleration | _ | Buy Max */
 #generator {
+    --upgrade_label_height: 20px;
     display: grid;
     grid-template-columns: 1fr auto 1fr; /* intrinsic width: both sides take the power group's width */
     align-items: center;
@@ -131,7 +132,7 @@ button, button>* {
     align-self: start;
 }
 
-/* column 1, rows 3-4 (subgrid): level with the power upgrade button and Buy max */
+/* column 1, rows 3-4 (subgrid): level with the Power upgrade and Buy Max */
 #speed_upgrades {
     grid-column: 1;
     grid-row: 3 / 5;
@@ -143,8 +144,25 @@ button, button>* {
     column-gap: 10px;
 }
 
-/* smaller buttons; fixed width, so a growing cost never resizes them */
+.labeled_upgrade {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.upgrade_label {
+    margin: 0;
+    height: var(--upgrade_label_height);
+    line-height: var(--upgrade_label_height);
+    font-size: 0.85em;
+}
+
 .speed_upgrade {
+    grid-column: 2;
+}
+
+/* fixed width, so a growing cost never resizes them */
+.speed_upgrade button {
     font-size: 0.85em;
     width: 20ch;
     box-sizing: content-box;
@@ -155,15 +173,14 @@ button, button>* {
     white-space: nowrap;
 }
 
-/* column 3, rows 2-4, sharing the outer rows (subgrid) so it lines up with Focus Engine / ticks/sec and the tick upgrades */
+/* column 3, rows 3-4: centred against the two speed upgrades together */
 #increment_section {
     grid-column: 3;
-    grid-row: 2 / 5;
+    grid-row: 3 / 5;
     justify-self: start;
-    display: grid;
-    grid-template-rows: subgrid;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    position: relative;
 }
 
 /* absolute with a grid area: placed against those rows, so it moves nothing */
@@ -184,13 +201,11 @@ button, button>* {
     cursor: pointer;
 }
 
-.speed_upgrade {
-    grid-column: 2;
-}
-
+/* the margin keeps the switch centred on the button, not on label + button */
 #max_speed_auto_buy_toggle, #min_speed_auto_buy_toggle {
     position: relative;
     grid-column: 1;
+    margin-top: var(--upgrade_label_height);
 }
 
 /* AUTO above the switch, out of the flow, so the switch itself is centred on its button(s) */
@@ -226,10 +241,9 @@ button, button>* {
 }
 
 #power_auto_buy_toggle {
-    grid-row: 2 / 3; /* both lines: an absolute item's missing end line means the section's edge */
-    grid-column: 1;
     left: 100%;
     margin-left: 12px;
+    margin-top: var(--upgrade_label_height);
 }
 
 .auto_buy_toggle_inline {
@@ -386,37 +400,26 @@ button:hover > .hover_hint,
     margin: 0;
 }
 
-#power_production {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: center;
-}
-
 #production_value {
     margin: 0;
 }
 
-#power_upgrade_buttons {
-    display: contents;
+#increment_upgrade {
+    position: relative; /* anchors the AUTO toggle */
+}
+
+#power_buy_max_button {
+    align-self: center;
 }
 
 /* fixed: fits the longest lines, "+9999.99 power" / "9999.99 Energy" (monospace), so growing numbers don't resize it */
 #increment_upgrade_button {
-    grid-column: 1;
     width: 19ch;
     box-sizing: content-box;
 }
 
-/* no global 2px margin on the number spans: it would read "Buy 37 : 52.0M" */
-#power_buy_max_count, #power_buy_max_cost {
+#power_buy_max_count, #power_buy_max_noun, #power_buy_max_cost {
     margin: 0;
-}
-
-#power_buy_max_button {
-    grid-column: 1;
-    grid-row: 3;
-    width: 19ch;
-    box-sizing: content-box;
 }
 
 /* 3 columns: count | button | timer. The equal side columns keep the button dead centre, and they're sized by the box,
@@ -443,6 +446,29 @@ button:hover > .hover_hint,
     width: 30ch;
     box-sizing: content-box;
     white-space: nowrap;
+    align-self: stretch; /* fills the row, so the drawer below sits flush against it */
+}
+
+/* a drawer hanging off the button above it: inset, no top border, rounded bottom */
+.buy_max_drawer {
+    justify-self: center;
+    align-self: start;
+    width: calc(100% - 24px);
+    box-sizing: border-box;
+    padding: 2px 8px 4px;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    background-color: #0c1a0d;
+    font-size: 0.85em;
+    white-space: nowrap;
+}
+
+#crystals_buy_max {
+    grid-column: 2;
+}
+
+#crystals_buy_max_count, #crystals_buy_max_noun, #crystals_buy_max_cost {
+    margin: 0;
 }
 
 /* min-width: room for "Recharging: 10.00", so the side columns don't change as the countdown changes length */
@@ -450,6 +476,44 @@ button:hover > .hover_hint,
     justify-self: start;
     min-width: 18ch;
     text-align: left;
+}
+
+/* narrow windows: the same Engine layout, tighter. Without this its max-content width overflows the page sideways */
+@media (max-width: 700px) {
+    #energy_container {
+        width: auto;
+        min-width: 0; /* the window's width, so the crystal description wraps instead of widening the page */
+        padding: 8px 4px;
+    }
+    #generator { column-gap: 8px; }
+    .speed_upgrade button, #increment_upgrade_button { width: 15ch; font-size: 0.8em; }
+    #crystals_shop { column-gap: 4px; }
+    #crystals_buy { font-size: 0.85em; }
+    #crystals_amount, #crystal_timer { font-size: 0.85em; }
+    #crystal_timer { min-width: 17ch; }
+}
+
+/* the crystal row is the Engine's widest (~600px): the count and timer go above and below the button instead of beside it */
+@media (max-width: 600px) {
+    #crystals_shop { grid-template-columns: auto; justify-content: center; }
+    #crystals_amount, #crystal_timer, #crystals_buy_max, #crystals_auto_buy_toggle { grid-column: 1; justify-self: center; text-align: center; }
+    #crystals_amount, #crystal_timer { line-height: 1.6; min-width: 0; }
+    #crystal_timer { grid-row: 4; }
+}
+
+/* phones: Energy, Focus Engine and ticks/sec across the top, the speed and Power groups side by side below */
+@media (max-width: 480px) {
+    #generator {
+        grid-template-columns: auto auto;
+        justify-content: center;
+        column-gap: 12px;
+    }
+    #energy_number, #farm_button, #speed { grid-column: 1 / -1; }
+    #speed { grid-row: 3; align-self: center; }
+    #speed_upgrades { grid-column: 1; grid-row: 4 / 6; }
+    #increment_section { grid-column: 2; grid-row: 4 / 6; }
+    #all_auto_buy_toggle { grid-column: 1 / -1; grid-row: 6; flex-direction: row; gap: 6px; margin-top: 6px; }
+    #power_auto_buy_toggle { display: none; } /* no room beside the Power button: AUTO ALL covers it */
 }
 
 /* shrink-wrapped, so it moves when its text changes width and set_text_gliding can glide it */
@@ -463,7 +527,7 @@ button:hover > .hover_hint,
     padding: 10px;
     margin: auto;
     margin-top: 5px;
-    width: 70%;
+    width: min(96%, 1600px);
 }
 
 .goal_text {
@@ -745,8 +809,64 @@ button:hover > .hover_hint,
     }
 }
 
+/* fold controls: phones only */
+.fold_header, .fold_toggle {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    #current_goal, #actives_panel, #cataclysm_panel {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0 0 6px;
+        padding: 6px 8px;
+    }
+
+    #current_goal {
+        border-width: 3px;
+    }
+
+    .fold_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        font-size: 0.9em;
+        letter-spacing: 0.1em;
+        color: #aaa;
+    }
+
+    .fold_toggle {
+        display: block;
+        padding: 0 8px;
+        border-color: #666;
+        line-height: 1.4;
+    }
+
+    /* the sub-tab bar: full width, smaller buttons, so "Upgrades" / "Elements" aren't clipped */
+    #extra_tab_buttons.tabs { /* .tabs: beats the later base rule */
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    #extra_tab_buttons button {
+        padding: 10px 8px;
+        margin: 3px;
+    }
+
+    .foldable.is_folded .fold_header {
+        margin-bottom: 0;
+    }
+
+    /* folded: only the header */
+    #cataclysm_panel.is_folded > :not(.fold_header),
+    #actives_panel.is_folded > :not(.fold_header) {
+        display: none;
+    }
+}
+
 #extra_tab_buttons {
-    width: 69%;
+    width: calc(min(96%, 1600px) - 10px);
     margin: auto;
     margin-top: 15px;
 
@@ -914,7 +1034,16 @@ button:hover > .hover_hint,
   gap: 10px;
   padding: 10px;
   border: dotted white 1px;
-  
+
+}
+
+/* wide screens: the width the tabs box used to have, now that the box itself is wider */
+@media (min-width: 1101px) {
+    #upgrades_grid {
+        box-sizing: border-box;
+        width: calc(70vw - 20px);
+        margin: 0 auto;
+    }
 }
 
 .upgrade {
@@ -1031,10 +1160,7 @@ button:hover > .hover_hint,
     align-items: center;
     padding: 10px;
     /* no overflow: hidden, so hover details on the bottom lane aren't cut off */
-    /* break out of #extra_tabs (70%) to 90% of the screen, centred */
     box-sizing: border-box;
-    width: 90vw;
-    margin-left: calc(50% - 45vw);
 }
 
 .rune_effect {
@@ -1152,7 +1278,8 @@ button:hover > .hover_hint,
     border-style: dashed;
 }
 
-.rune_effect_row.is_locked .rune_effect_text {
+.rune_effect_row.is_locked .rune_effect_text,
+.rune_effect_row.is_locked .rune_effect_level {
     opacity: 0.6;
 }
 
@@ -1160,7 +1287,9 @@ button:hover > .hover_hint,
     border-style: dashed;
 }
 
-.rune_effect_row.is_off .rune_effect_text {
+.rune_effect_row.is_off .rune_effect_text,
+.rune_effect_row.is_off .rune_effect_level,
+.rune_effect_row.is_off .rune_effect_button {
     opacity: 0.6;
 }
 
@@ -1245,6 +1374,35 @@ button:hover > .hover_hint,
 
 .rune_effect_button.is_auto {
     border-color: #8a7330;
+}
+
+/* touch devices only: stand-ins for right-click */
+.corner_button {
+    padding: 1px 5px;
+    border: 1px solid #888;
+    border-radius: 6px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: #ccc;
+}
+
+.corner_button[hidden] {
+    display: none;
+}
+
+.corner_button.is_selected {
+    border-color: #ffd75e;
+    color: #ffd75e;
+}
+
+.rune_study_button {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+}
+
+.auto_active_button {
+    margin-left: 6px;
 }
 
 .auto_active_orbit {
@@ -1743,7 +1901,7 @@ html.cataclysm_anim_playing #main_tabs {
     to { opacity: 0.7; }
 }
 
-#cataclysm_modal {
+#cataclysm_modal, #welcome_modal {
     position: fixed;
     inset: 0;
     display: flex;
@@ -1753,8 +1911,36 @@ html.cataclysm_anim_playing #main_tabs {
     z-index: 30;
 }
 
-#cataclysm_modal[hidden] {
+#cataclysm_modal[hidden], #welcome_modal[hidden] {
     display: none;
+}
+
+#welcome_choices {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 0 8px;
+}
+
+.welcome_choice {
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.welcome_choice_note {
+    display: block;
+    color: #888;
+    font-size: 0.8em;
+}
+
+.welcome_settings_note {
+    color: #888;
+    font-size: 0.8em;
+}
+
+#welcome_ok_button {
+    padding: 4px 18px;
+    margin-bottom: 4px;
 }
 
 .cataclysm_dialog {
@@ -1780,7 +1966,17 @@ html.cataclysm_anim_playing #main_tabs {
 
 .cataclysm_choice {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
     padding: 8px;
+}
+
+.cataclysm_choice_description {
+    margin: 0;
+    color: #888;
+    font-size: 0.8em;
+    line-height: 1.2;
 }
 
 .cataclysm_choice_fire  { background: linear-gradient(180deg, #5a1c08, #1c0a04); }
@@ -1805,6 +2001,7 @@ html.cataclysm_anim_playing #main_tabs {
 
 #realm_features {
     margin-top: 12px;
+    container-type: inline-size; /* the section below stacks by its own width, not the window's */
 }
 
 /* Tributes | core | Infusions */
@@ -1817,10 +2014,22 @@ html.cataclysm_anim_playing #main_tabs {
     border: 2px dotted;
 }
 
-@media (max-width: 900px) {
-    #elemental_core_section { grid-template-columns: 1fr; justify-items: center; }
-    #core_column { grid-row: 1; }
+/* too narrow for three columns (side columns would drop under ~230px): the core on top, Tributes and Infusions side by side below */
+@container (max-width: 950px) {
+    #elemental_core_section {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "core core" "tributes infusions";
+    }
+    #core_column { grid-area: core; justify-self: center; }
+    #tributes_column { grid-area: tributes; }
+    #core_infusions { grid-area: infusions; }
+}
+
+/* too narrow for two: one column */
+@container (max-width: 700px) {
+    #elemental_core_section { grid-template-columns: 1fr; grid-template-areas: "core" "tributes" "infusions"; justify-items: center; }
     #elemental_core_section > #tributes_column, #elemental_core_section > #core_infusions { justify-self: center; } /* beats the later base rules */
+    #elemental_core_section > #tributes_column > * { align-self: center; }
 }
 
 .realm_feature_title {

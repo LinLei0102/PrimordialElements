@@ -4,7 +4,7 @@ const player = {
     energy: 0,
     increments_bought: 0,
     max_speed_bought: 0,
-    start_speed_bought: 0, // min ticks/sec upgrades
+    start_speed_bought: 0, // Acceleration upgrades
     crystals_bought: 0,
     extra_crystals: 0,
     current_goal: null,
@@ -66,6 +66,7 @@ const player = {
     quintessence: 0, // never reset
     infusion_levels: {empower: 0, quicken: 0, expand: 0, etch: 0, recharge: 0}, // never reset
     tributes: [0, 0, 0, 0, 0], // kept through Compress, cleared by Cataclysm
+    tributes_unlocked: {fire: 0, earth: 0, air: 0, water: 0}, // never reset
     engine_state: {}, // ticks/sec and crystal timers, copied in by save.js and back out by loop.js
 };
 load_saved_game(); // before anything below reads player
@@ -122,6 +123,7 @@ const power_production_element = document.getElementById("power_production");
 const power_upgrades_bought_object = document.getElementById("power_upgrades_bought");
 const power_buy_max_button = document.getElementById("power_buy_max_button");
 const power_buy_max_count_element = document.getElementById("power_buy_max_count");
+const power_buy_max_noun_element = document.getElementById("power_buy_max_noun");
 const power_buy_max_cost_element = document.getElementById("power_buy_max_cost");
 
 const BUY_MAX_UNLOCK_ENERGY = 100;
@@ -159,10 +161,7 @@ function get_per_increment_value() {
 }
 
 function get_increment_upgrade_cost() {
-    let increment_upgrade_cost = 10;
-    increment_upgrade_cost *= Math.pow(POWER_UPGRADE_SCALING, player.increments_bought);
-
-    return increment_upgrade_cost / get_defrag_multiplier();
+    return 10 * Math.pow(POWER_UPGRADE_SCALING, player.increments_bought);
 }
 
 // `ticks` is usually 1 but can be large (offline catch-up), so listeners must scale by it
@@ -195,11 +194,10 @@ function format_energy_cost(cost) {
     return format_number(Math.ceil(cost)) + " Energy";
 }
 
-function get_buy_max_preview() {
+function get_buy_max_preview(first_cost, scaling) {
     let count = 0;
     let total_cost = 0;
-    const first_cost = get_increment_upgrade_cost();
-    const cost_of = n => first_cost * Math.pow(POWER_UPGRADE_SCALING, n);
+    const cost_of = n => first_cost * Math.pow(scaling, n);
     while (player.energy - total_cost >= cost_of(count)) {
         total_cost += cost_of(count);
         count += 1;
@@ -225,23 +223,23 @@ function generator_unlocks_tick() {
     }
 }
 
-// Engine speed: the current ticks/sec ramps up toward the max each tick, and decays when above it.
-// Unpowered (not held, no crystals) the max is the min, so the engine idles at min ticks/sec.
-// Effects either raise the max (get_powered_max_speed) or lift the max and current speed together
-// (get_speed_lift_multiplier); when a lift ends only the max drops and the decay brings the speed down.
+// Powered, the speed ramps toward the max; unpowered, it idles at the min.
+// A lift raises the max and current speed together; when it ends, the decay brings the speed down.
 
 const BASE_MAX_SPEED = 10;
 const BASE_MIN_SPEED = 1;
-// decay above the max: SPEED_DECAY_BASE + SPEED_DECAY_PER_GAP × (speed - max) ticks/sec lost per second
 const SPEED_DECAY_BASE = 1;
 const SPEED_DECAY_PER_GAP = 1.3;
 const UNPOWERED_DECAY_MULTIPLIER = 2;
+const UNPOWERED_GRACE_DECAY_MULTIPLIER = 0.05;
+const UNPOWERED_DECAY_EASE_START_MS = 660;
+const UNPOWERED_DECAY_EASE_END_MS = 2000;
 
 const MAX_SPEED_UPGRADE_BASE_COST = 1e3;
 const MIN_SPEED_UPGRADE_BASE_COST = 2e3;
 const SPEED_UPGRADE_SCALING = 10;
 const MAX_SPEED_PER_UPGRADE = 1;
-const MIN_SPEED_PER_UPGRADE = 0.1;
+const ACCELERATION_MULTIPLIER_PER_UPGRADE = 1.5;
 
 // free max upgrades count everywhere bought ones do except the max upgrade's own price
 const get_momentum_free_max_speed_upgrades = () => is_node_researched("air_1") ? player.start_speed_bought : 0;
@@ -250,11 +248,11 @@ const get_free_max_speed_upgrades = () => get_momentum_free_max_speed_upgrades()
 const get_max_speed_upgrade_count = () => player.max_speed_bought + get_free_max_speed_upgrades();
 
 function get_max_speed_upgrade_cost() {
-    return MAX_SPEED_UPGRADE_BASE_COST * Math.pow(SPEED_UPGRADE_SCALING, player.max_speed_bought) / get_defrag_multiplier();
+    return MAX_SPEED_UPGRADE_BASE_COST * Math.pow(SPEED_UPGRADE_SCALING, player.max_speed_bought);
 }
 
 function get_min_speed_upgrade_cost() {
-    return MIN_SPEED_UPGRADE_BASE_COST * Math.pow(SPEED_UPGRADE_SCALING, player.start_speed_bought) / get_defrag_multiplier();
+    return MIN_SPEED_UPGRADE_BASE_COST * Math.pow(SPEED_UPGRADE_SCALING, player.start_speed_bought);
 }
 
 function buy_max_speed_upgrade() {
@@ -291,7 +289,8 @@ set_buy_button(min_speed_upgrade_button, buy_min_speed_upgrade);
 let is_button_held = false;
 let generator_speed = 0;
 let tick_progress = 0; // fraction of a tick carried between logic steps
-let last_speed_lift = 1; // to spot a rise in get_speed_lift_multiplier()
+let last_speed_lift = 1;
+let unpowered_ms = 0;
 
 function is_generator_powered() {
     return is_button_held || are_crystals_generating;
@@ -323,25 +322,43 @@ function get_powered_max_speed() {
 }
 
 function get_uncapped_min_speed() {
-    return (BASE_MIN_SPEED + MIN_SPEED_PER_UPGRADE * player.start_speed_bought)
-        * get_infusion_speed_multiplier()
-        * get_air_shard_speed_multiplier();
+    return BASE_MIN_SPEED * get_infusion_speed_multiplier() * get_air_shard_speed_multiplier();
+}
+
+function get_acceleration_multiplier() {
+    return Math.pow(ACCELERATION_MULTIPLIER_PER_UPGRADE, player.start_speed_bought);
 }
 
 function get_per_second_production() {
     return get_generation_value() * generator_speed;
 }
 
-// per-tick ramp factor: 1.08 at 1 tick/sec, shrinking as the speed grows
+// per-tick ramp factor: 1.08 at 1 tick/sec without Acceleration, shrinking as the speed grows
 function get_energy_speedup() {
-    return Math.pow(1.08, Math.pow(1 / generator_speed, 1.5));
+    return Math.pow(1.08, get_acceleration_multiplier() * Math.pow(1 / generator_speed, 1.5));
 }
 
 // solved exactly (not stepped), so big offline steps can't overshoot
-function decay_speed_gap(gap, powered, dt) {
-    const rate = SPEED_DECAY_PER_GAP * (powered ? 1 : UNPOWERED_DECAY_MULTIPLIER);
+function decay_speed_gap(gap, rate_multiplier, dt) {
+    const rate = SPEED_DECAY_PER_GAP * rate_multiplier;
     const offset = SPEED_DECAY_BASE / SPEED_DECAY_PER_GAP;
     return Math.max(0, (gap + offset) * Math.exp(-rate * dt / 1000) - offset);
+}
+
+// After letting go the decay multiplier holds at the grace value, then smoothsteps up to the full
+// unpowered value between the ease start and end. This is its integral over time since letting go.
+function get_unpowered_decay_integral(t) {
+    const low = UNPOWERED_GRACE_DECAY_MULTIPLIER;
+    const high = UNPOWERED_DECAY_MULTIPLIER;
+    const ease_ms = UNPOWERED_DECAY_EASE_END_MS - UNPOWERED_DECAY_EASE_START_MS;
+    const x = Math.min(1, Math.max(0, (t - UNPOWERED_DECAY_EASE_START_MS) / ease_ms));
+    const after_ms = Math.max(0, t - UNPOWERED_DECAY_EASE_END_MS);
+    return low * t + (high - low) * (ease_ms * (x ** 3 - x ** 4 / 2) + after_ms);
+}
+
+function decay_unpowered_speed_gap(gap, dt) {
+    const weighted_dt = get_unpowered_decay_integral(unpowered_ms + dt) - get_unpowered_decay_integral(unpowered_ms);
+    return decay_speed_gap(gap, 1, weighted_dt);
 }
 
 function stop_generator() {
@@ -366,8 +383,10 @@ function generator_tick(dt) {
 
     const max_speed = get_max_speed();
     if (generator_speed > max_speed) {
-        generator_speed = max_speed + decay_speed_gap(generator_speed - max_speed, powered, dt);
+        const gap = generator_speed - max_speed;
+        generator_speed = max_speed + (powered ? decay_speed_gap(gap, 1, dt) : decay_unpowered_speed_gap(gap, dt));
     }
+    unpowered_ms = powered ? 0 : unpowered_ms + dt;
     if (!is_generator_running()) {
         tick_progress = 0;
         return;
@@ -455,9 +474,10 @@ function generator_render() {
     set_text(increment_upgrade_cost_object, format_energy_cost(upgrade_cost));
     increment_upgrade_button.disabled = player.energy < upgrade_cost;
     power_buy_max_button.disabled = player.energy < upgrade_cost;
-    const buy_max = get_buy_max_preview();
+    const buy_max = get_buy_max_preview(upgrade_cost, POWER_UPGRADE_SCALING);
     const shown_cost = buy_max.count ? buy_max.total_cost : upgrade_cost;
     set_text(power_buy_max_count_element, format_number(buy_max.count));
+    set_text(power_buy_max_noun_element, buy_max.count === 1 ? "upgrade" : "upgrades");
     set_text(power_buy_max_cost_element, format_number(Math.ceil(shown_cost)));
     const free_power = get_free_power_upgrades();
     set_text(power_upgrades_bought_object, format_number(player.increments_bought) + (free_power ? ` (+${format_number(free_power)} free)` : ""));
@@ -469,7 +489,7 @@ function generator_render() {
     set_text(min_speed_upgrade_cost_object, format_energy_cost(min_speed_cost));
     min_speed_upgrade_button.disabled = player.energy < min_speed_cost;
     set_text(max_speed_value_object, format_number(get_powered_max_speed(), 2));
-    set_text(min_speed_value_object, format_number(get_min_speed(), 2));
+    set_text(min_speed_value_object, format_number(get_acceleration_multiplier(), 2));
     const free_max_speed = get_free_max_speed_upgrades();
     set_text(max_speed_bought_object, format_number(player.max_speed_bought) + (free_max_speed ? ` (+${format_number(free_max_speed)} free)` : ""));
     set_text(min_speed_bought_object, format_number(player.start_speed_bought));

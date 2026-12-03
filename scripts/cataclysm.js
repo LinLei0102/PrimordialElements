@@ -65,8 +65,7 @@ function cataclysm(alignment) {
     for (const rune_object of Object.values(all_runes)) {
         const rune = rune_object.player_rune_object;
         rune.level = kept_level;
-        rune.progress = 0;
-        rune.revealed_effects = 0;
+        rune.progress = 0; // revealed_effects is kept: seen effects stay readable, shown as off until their level again
         rune_object.last_fill_percentage = null;
         rune_object.build_effect_table();
     }
@@ -155,8 +154,16 @@ function select_alignment(name) {
     cataclysm_confirm_button.disabled = !name;
 }
 
+const ALIGNMENT_DESCRIPTIONS = {
+    fire: "Fast<br>Burst",
+    earth: "Steady<br>Crystals",
+    air: "Steady<br>Combos",
+    water: "Slow<br>Growth",
+};
+
 cataclysm_choices_element.innerHTML = ALIGNMENTS.map(name =>
-    `<button class="cataclysm_choice cataclysm_choice_${name}" data-alignment="${name}">${alignment_icon(name)}</button>`).join("");
+    `<button class="cataclysm_choice cataclysm_choice_${name}" data-alignment="${name}">${alignment_icon(name)}` +
+    `<span class="cataclysm_choice_description">${ALIGNMENT_DESCRIPTIONS[name]}</span></button>`).join("");
 for (const choice of cataclysm_choices_element.querySelectorAll(".cataclysm_choice")) {
     choice.addEventListener("click", () => select_alignment(choice.dataset.alignment));
 }

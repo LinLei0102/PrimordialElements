@@ -32,8 +32,8 @@ const UNLEASH_MIN_ESSENCE = 1000;
 const is_unleash_available = () => Boolean(player.alignment);
 const can_unleash = () => is_unleash_available() && player.core_fill >= UNLEASH_MIN_ESSENCE;
 
-const UNLEASH_HINT = `Hold to pour Elemental Essence into the realm<br>` +
-    `Pours ${UNLEASH_POUR_PER_SEC * 100}% of your current Elemental Essence per second`;
+const UNLEASH_HINT = `Hold to pour Core Essence into the realm<br>` +
+    `Pours ${UNLEASH_POUR_PER_SEC * 100}% of your current Core Essence per second`;
 const UNLEASH_LOCKED_HINT = `Reach ${format_number(UNLEASH_MIN_ESSENCE)} Essence first`;
 
 // no hint in the actives panel: its scrolling list would clip it
@@ -75,7 +75,7 @@ const TRIBUTE_5_DURATION_FACTORS = {
     earth: () => 1 + get_power_upgrade_count() / EARTH_UNLEASH_POWER_UPGRADES_PER_DOUBLING,
 };
 const TRIBUTE_5_DURATION_FORMULAS = {
-    water: `×(1 + log₃(max Elemental Essence / ${format_number(WATER_UNLEASH_CORE_BASE)}))`,
+    water: `×(1 + log₃(max Core Essence / ${format_number(WATER_UNLEASH_CORE_BASE)}))`,
     earth: `×(1 + Power upgrades / ${EARTH_UNLEASH_POWER_UPGRADES_PER_DOUBLING})`,
 };
 // slows both parts of the drain: B ÷ this, H × this
@@ -241,7 +241,7 @@ function get_unleash_text(has_hint = false) {
     }
     const scale = format_number(UNLEASH_SCALE);
     const exp_formula = has_exp_boost ? "Rune exp ×√(Power multiplier)<br>" : "";
-    const core_formula = has_core_boost ? `Elemental Essence gain ×(Power multiplier)^(1/${SPREADING_ROOT})<br>` : "";
+    const core_formula = has_core_boost ? `Core Essence gain ×(Power multiplier)^(1/${SPREADING_ROOT})<br>` : "";
     return text + `<span class="hover_hint">Power ×(1 + (Unleashed / ${scale})^${format_number(get_unleash_exponent(), 3)})<br>${exp_formula}${core_formula}` +
         `Drains ${format_number(get_unleash_flat_drain_per_sec(), 1)}/s + half every ${format_number(get_unleash_half_life_s(), 1)}s</span>`;
 }

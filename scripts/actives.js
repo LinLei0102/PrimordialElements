@@ -26,7 +26,7 @@ for (const [name, tab] of Object.entries(ACTIVES_TABS)) {
 
 function get_shown_active_effects() {
     return Object.entries(rune_effects).flatMap(([rune_name, effects]) =>
-        effects.filter((effect, index) => effect.activatable && index < player.runes[rune_name].revealed_effects))
+        effects.filter((effect, index) => effect.activatable && index < player.runes[rune_name].revealed_effects && effect.is_unlocked()))
         .sort((a, b) => a.unlock_level - b.unlock_level);
 }
 
@@ -78,7 +78,7 @@ function build_actives_core() {
 function render_actives_core() {
     const capacity = get_core_capacity();
     actives_core.fill_element.style.width = capacity ? (Math.min(1, player.core_fill / capacity) * 100).toFixed(2) + "%" : "0%";
-    set_text(actives_core.amount_element, `${format_number(player.core_fill)}/${format_number(capacity)} Elemental Essence`);
+    set_text(actives_core.amount_element, `${format_number(player.core_fill)}/${format_number(capacity)} Core Essence`);
     set_text(actives_core.rate_element, get_core_rate_text());
     actives_core.discharge_element.hidden = !is_unleash_available();
     if (!actives_core.discharge_element.hidden) {

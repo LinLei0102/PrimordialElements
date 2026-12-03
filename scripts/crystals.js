@@ -39,7 +39,7 @@ function get_current_ctystal_cost() {
         crystal_cost *= get_current_upgrade_effect("up003");
     }
 
-    return crystal_cost / get_defrag_multiplier();
+    return crystal_cost;
 }
 
 function get_crystal_seconds_per_crystal() {
@@ -67,6 +67,18 @@ function buy_a_crystal() {
     player.crystals_bought += 1;
 }
 set_buy_button(crystal_purchase_button, buy_a_crystal);
+
+const crystals_buy_max_button = document.getElementById("crystals_buy_max");
+const crystals_buy_max_count_element = document.getElementById("crystals_buy_max_count");
+const crystals_buy_max_noun_element = document.getElementById("crystals_buy_max_noun");
+const crystals_buy_max_cost_element = document.getElementById("crystals_buy_max_cost");
+
+function buy_max_crystals() {
+    while (player.energy >= get_current_ctystal_cost()) {
+        buy_a_crystal();
+    }
+}
+crystals_buy_max_button.onclick = buy_max_crystals;
 
 function set_crystal_cooldown () {
     thunder_on_crystals_end();
@@ -172,6 +184,11 @@ function crystals_render() {
     const cost = get_current_ctystal_cost();
     set_text(crystals_cost_object, format_number(Math.ceil(cost)) + " Energy");
     crystal_purchase_button.disabled = player.energy < cost;
+    crystals_buy_max_button.disabled = player.energy < cost;
+    const buy_max = get_buy_max_preview(cost, crystal_cost_increment);
+    set_text(crystals_buy_max_count_element, format_number(buy_max.count));
+    set_text(crystals_buy_max_noun_element, buy_max.count === 1 ? "Crystal" : "Crystals");
+    set_text(crystals_buy_max_cost_element, format_number(Math.ceil(buy_max.count ? buy_max.total_cost : cost)));
 
     const bonus_crystals = get_total_crystals() - player.crystals_bought;
     set_text(crystals_number_object, player.crystals_bought + (bonus_crystals ? ` + ${bonus_crystals}` : ""));
@@ -181,7 +198,6 @@ function crystals_render() {
     set_text_gliding(crystal_cooldown_time_object, format_seconds(crystal_cooldown_seconds), crystal_tooltip_line_2);
 
     const current_time = new Date(now_ms());
-    let timer_visibility = "visible";
     if (crystal_cooldown > current_time){
         set_text(crystal_timer_object, "Recharging: " + ((crystal_cooldown - current_time) / 1000).toFixed(2));
     }
@@ -189,9 +205,6 @@ function crystals_render() {
         set_text(crystal_timer_object, "Active: " + ((crystals_active_untill - current_time) / 1000).toFixed(2));
     }
     else {
-        timer_visibility = "hidden";
-    }
-    if (crystal_timer_object.style.visibility !== timer_visibility) {
-        crystal_timer_object.style.visibility = timer_visibility;
+        set_text(crystal_timer_object, get_total_crystals() ? "Ready!" : " ");
     }
 }

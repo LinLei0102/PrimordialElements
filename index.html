@@ -57,14 +57,15 @@
                 <p id="current_goal_requirements"></p>
                 <p id="current_goal_progress" class="realm_feature_hint" hidden></p>
             </div>
-            <div id="cataclysm_panel">
+            <div id="cataclysm_panel" class="foldable">
+                <div class="fold_header"><span>Resets</span><button class="fold_toggle" aria-label="Fold">▾</button></div>
                 <div id="cataclysm_panel_tabs"></div>
                 <div class="cataclysm_panel_pane" data-pane="compress">
                     <button class="condense_button">
                         <span class="condense_fill"></span>
                         <span class="condense_title">Compress</span>
                         <span class="condense_preview">
-                            <span class="condense_rates">+<span class="condense_gain">0</span> <img class="alignment_icon rune_shard_icon" src="assets/icons/currencies/empty_rune.svg" alt="rune shards"> [next: <span class="condense_next">0</span> Energy]</span>
+                            <span class="condense_rates">+<span class="condense_gain">0</span> <img class="alignment_icon rune_shard_icon" src="assets/icons/currencies/empty_rune.svg" alt="rune shards" title="Rune Shards"> [next: <span class="condense_next">0</span> Energy]</span>
                             <span class="condense_locked" hidden></span>
                         </span>
                     </button>
@@ -77,14 +78,15 @@
                     </button>
                 </div>
             </div>
-            <div id="actives_panel">
+            <div id="actives_panel" class="foldable">
+                <div class="fold_header"><span>Actives</span><button class="fold_toggle" aria-label="Fold">▾</button></div>
                 <div id="actives_tabs"></div>
                 <div id="actives_list"></div>
             </div>
             <div id="generator_tab">
                 <div id="energy_container">
                     <span id="engine_info" tabindex="0" aria-label="How to play">i
-                        <span class="hover_hint">This game is a "holder" rather than a "clicker".<br>If you are not sure how something works, try holding it down.<br>Most re-buyable upgrades can be bought in bulk by holding down the button.<br>Prefer not to hold? Turn on Mouseover mode in Settings.</span>
+                        <span class="hover_hint">This game is a "holder" rather than a "clicker".<br>If you are not sure how something works, try holding it down.<br>Most re-buyable upgrades can be bought in bulk by holding down the button.<br>Change <span class="hold_mode_short">hover-to-hold</span> in Settings.</span>
                     </span>
                     <div id="main_buttons">
 
@@ -94,24 +96,30 @@
                             <label id="all_auto_buy_toggle" class="auto_buy_toggle">AUTO<input type="checkbox" id="all_auto_buy_checkbox"><span class="auto_buy_switch"></span>ALL</label>
                             <p id="speed">10/sec</p>
                             <div id="speed_upgrades">
-                                <button id="max_speed_upgrade_button" class="speed_upgrade">+1 max ticks/sec<br><span id="max_speed_upgrade_cost"></span>
-                                    <span class="hover_hint"><span id="max_speed_value_number">10</span> max ticks/sec<br><span id="max_speed_bought_number">0</span> upgrades bought</span>
-                                </button>
-                                <button id="min_speed_upgrade_button" class="speed_upgrade">+0.1 min ticks/sec<br><span id="min_speed_upgrade_cost"></span>
-                                    <span class="hover_hint"><span id="min_speed_value_number">1</span> min ticks/sec<br><span id="min_speed_bought_number">0</span> upgrades bought</span>
-                                </button>
+                                <div id="max_speed_upgrade" class="labeled_upgrade speed_upgrade">
+                                    <p class="upgrade_label">Max Speed</p>
+                                    <button id="max_speed_upgrade_button">+1 ticks/sec<br><span id="max_speed_upgrade_cost"></span>
+                                        <span class="hover_hint"><span id="max_speed_value_number">10</span> max ticks/sec<br><span id="max_speed_bought_number">0</span> upgrades bought</span>
+                                    </button>
+                                </div>
+                                <div id="min_speed_upgrade" class="labeled_upgrade speed_upgrade">
+                                    <p class="upgrade_label">Acceleration</p>
+                                    <button id="min_speed_upgrade_button">×1.5 speedup<br><span id="min_speed_upgrade_cost"></span>
+                                        <span class="hover_hint">×<span id="min_speed_value_number">1</span> speedup<br><span id="min_speed_bought_number">0</span> upgrades bought</span>
+                                    </button>
+                                </div>
                                 <label id="max_speed_auto_buy_toggle" class="auto_buy_toggle"><span class="auto_buy_caption">AUTO</span><input type="checkbox" id="max_speed_auto_buy_checkbox"><span class="auto_buy_switch"></span></label>
                                 <label id="min_speed_auto_buy_toggle" class="auto_buy_toggle"><span class="auto_buy_caption">AUTO</span><input type="checkbox" id="min_speed_auto_buy_checkbox"><span class="auto_buy_switch"></span></label>
                             </div>
                             <div id="increment_section">
-                                <p id="power_production">Power: <span id="production_value"></span></p>
-                                <div id="power_upgrade_buttons">
+                                <div id="increment_upgrade" class="labeled_upgrade">
+                                    <p id="power_production" class="upgrade_label">Power: <span id="production_value"></span></p>
                                     <button id="increment_upgrade_button">+<span id="increment_upgrade_value">1</span> Power<br><span id="increment_upgrade_cost"></span>
                                         <span id="power_bought_count" class="hover_hint"><span id="power_upgrades_bought">0</span> Purchased Upgrades</span>
                                     </button>
-                                    <button id="power_buy_max_button">Buy <span id="power_buy_max_count">max</span>: <span id="power_buy_max_cost"></span></button>
+                                    <label id="power_auto_buy_toggle" class="auto_buy_toggle"><span class="auto_buy_caption">AUTO</span><input type="checkbox" id="power_auto_buy_checkbox"><span class="auto_buy_switch"></span></label>
                                 </div>
-                                <label id="power_auto_buy_toggle" class="auto_buy_toggle"><span class="auto_buy_caption">AUTO</span><input type="checkbox" id="power_auto_buy_checkbox"><span class="auto_buy_switch"></span></label>
+                                <button id="power_buy_max_button" class="buy_max_drawer">Buy <span id="power_buy_max_count">0</span> <span id="power_buy_max_noun">upgrades</span><br><span id="power_buy_max_cost"></span> Energy</button>
                             </div>
                         </div>
 
@@ -120,6 +128,7 @@
                                 <p id="crystals_amount">Crystals: <span id="crystals_number"></span></p>
                                 <button id="crystals_buy">Form A Crystal: <span id="crystals_cost"></span></button>
                                 <p id="crystal_timer">1</p>
+                                <button id="crystals_buy_max" class="buy_max_drawer">Form <span id="crystals_buy_max_count">0</span> <span id="crystals_buy_max_noun">Crystals</span>: <span id="crystals_buy_max_cost"></span> Energy</button>
                                 <label id="crystals_auto_buy_toggle" class="auto_buy_toggle">AUTO<input type="checkbox" id="crystals_auto_buy_checkbox"><span class="auto_buy_switch"></span></label>
                             </div>
 
@@ -147,7 +156,7 @@
                                 <span class="condense_fill"></span>
                                 <span class="condense_title">Compress</span>
                                 <span class="condense_preview">
-                                    <span class="condense_rates">+<span class="condense_gain">0</span> <img class="alignment_icon rune_shard_icon" src="assets/icons/currencies/empty_rune.svg" alt="rune shards"> [next: <span class="condense_next">0</span> Energy]</span>
+                                    <span class="condense_rates">+<span class="condense_gain">0</span> <img class="alignment_icon rune_shard_icon" src="assets/icons/currencies/empty_rune.svg" alt="rune shards" title="Rune Shards"> [next: <span class="condense_next">0</span> Energy]</span>
                                     <span class="condense_locked" hidden></span>
                                 </span>
                             </button>
@@ -208,7 +217,7 @@
                             <div id="elemental_core_section">
                                 <div id="tributes_column">
                                     <p class="realm_feature_title">Tributes</p>
-                                    <p id="tributes_hint" class="realm_feature_hint">Hold to pour resource into tribute</p>
+                                    <p id="tributes_hint" class="realm_feature_hint">Unlocked permanently for this Element<br>Hold to pour resource into tribute</p>
                                 </div>
                                 <div id="core_column">
                                     <p class="realm_feature_title">Elemental Core</p>
@@ -285,7 +294,7 @@
                 <label id="save_file_setting">Export file name: <input type="text" id="save_file_name" placeholder="primordial_elements" spellcheck="false">.txt</label>
                 <input type="file" id="import_file_input" accept=".txt,text/plain" hidden>
                 <label id="skip_offline_setting"><input type="checkbox" id="skip_offline_checkbox"> Don't calculate offline progress on Import</label>
-                <label id="mouseover_mode_setting"><input type="checkbox" id="mouseover_mode_checkbox"> Mouseover mode: hovering acts as holding</label>
+                <label id="mouseover_mode_setting"><input type="checkbox" id="mouseover_mode_checkbox"> <span id="mouseover_mode_label">Mouseover mode: hovering acts as holding</span></label>
             </div>
         </div>
 
@@ -300,6 +309,18 @@
                 <p class="cataclysm_dialog_title">Choose One</p>
                 <div id="cataclysm_choices"></div>
                 <button id="cataclysm_confirm_button">CONFIRM</button>
+            </div>
+        </div>
+
+        <div id="welcome_modal" hidden>
+            <div class="cataclysm_dialog">
+                <p>This game is a "holder" rather than a "clicker".<br>If you are not sure how something works, try holding it down.<br>Most re-buyable upgrades can be bought in bulk by holding down the button.</p>
+                <div id="welcome_choices">
+                    <label class="welcome_choice"><input type="radio" name="welcome_mode" id="welcome_hover_radio" checked> <span id="welcome_hover_label">Hovering counts as holding</span><span class="welcome_choice_note">Good experience</span></label>
+                    <label class="welcome_choice"><input type="radio" name="welcome_mode"> Holding is required<span class="welcome_choice_note">I like pain</span></label>
+                </div>
+                <p class="welcome_settings_note">You can change this later in Settings</p>
+                <button id="welcome_ok_button">OK</button>
             </div>
         </div>
 

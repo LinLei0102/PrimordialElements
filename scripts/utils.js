@@ -121,30 +121,74 @@ function format_seconds(seconds) {
     return `${seconds} ${seconds === 1 ? "second" : "seconds"}`;
 }
 
+const capitalize = text => text[0].toUpperCase() + text.slice(1);
+
+// phones and tablets: no right-click, so those actions get small corner buttons instead
+// both checks: some desktop browsers (embedded previews) report no hover despite having a mouse and no touch screen
+const is_touch_device = navigator.maxTouchPoints > 0 && matchMedia("(hover: none) and (pointer: coarse)").matches;
+
+// a small button inside a holdable element: pressing it mustn't count as holding the element
+function create_corner_button(class_name, text, on_press) {
+    const button = document.createElement("button");
+    button.className = `corner_button ${class_name}`;
+    button.textContent = text;
+    button.hidden = true; // shown by its render once the upgrade it belongs to is owned
+    for (const event_name of ["mousedown", "touchstart", "touchend"]) {
+        button.addEventListener(event_name, event => event.stopPropagation());
+    }
+    button.addEventListener("click", event => {
+        event.stopPropagation();
+        on_press();
+    });
+    return button;
+}
+
+// names shown on hover; the untitled_ variants are for places with their own hover popup
+const get_rune_icon_name = name => `${capitalize(name)} Rune`;
+const SHARD_ICON_NAME = "Rune Shards";
+const get_elemental_shard_icon_name = name => `${capitalize(name)} Shards`;
+const REALM_REMNANT_ICON_NAME = "Realm Remnants";
+
+function untitled_rune_icon(name, title = "") {
+    return `<svg class="rune_icon rune_icon_${name}" role="img" aria-label="${name} rune level">${title ? `<title>${title}</title>` : ""}<use href="#rune_icon_${name}"></use></svg>`;
+}
+
 function rune_icon(name) {
-    return `<svg class="rune_icon rune_icon_${name}" role="img" aria-label="${name} rune level"><use href="#rune_icon_${name}"></use></svg>`;
+    return untitled_rune_icon(name, get_rune_icon_name(name));
+}
+
+function untitled_shard_icon(title = "") {
+    return `<img class="alignment_icon rune_shard_icon" src="${CURRENCY_ICON_DIR}empty_rune.svg" alt="rune shards"${title ? ` title="${title}"` : ""}>`;
 }
 
 function shard_icon() {
-    return `<img class="alignment_icon rune_shard_icon" src="${CURRENCY_ICON_DIR}empty_rune.svg" alt="rune shards">`;
+    return untitled_shard_icon(SHARD_ICON_NAME);
 }
 
 const ALIGNMENT_ICON_DIR = "assets/icons/alignments/";
 function alignment_icon(name) {
-    return `<img class="alignment_icon alignment_icon_${name}" src="${ALIGNMENT_ICON_DIR}${name}.svg" alt="${name} alignment">`;
+    return `<img class="alignment_icon alignment_icon_${name}" src="${ALIGNMENT_ICON_DIR}${name}.svg" alt="${name} alignment" title="${capitalize(name)}">`;
 }
 
 function alignment_small_icon(name) {
-    return `<img class="alignment_icon alignment_icon_${name}" src="${ALIGNMENT_ICON_DIR}${name}_small.svg" alt="${name} alignment">`;
+    return `<img class="alignment_icon alignment_icon_${name}" src="${ALIGNMENT_ICON_DIR}${name}_small.svg" alt="${name} alignment" title="${capitalize(name)}">`;
 }
 
 const CURRENCY_ICON_DIR = "assets/icons/currencies/";
+function untitled_elemental_shard_icon(name, title = "") {
+    return `<img class="alignment_icon elemental_shard_icon" src="${CURRENCY_ICON_DIR}${name}_shard.svg" alt="${name} shard"${title ? ` title="${title}"` : ""}>`;
+}
+
 function elemental_shard_icon(name) {
-    return `<img class="alignment_icon elemental_shard_icon" src="${CURRENCY_ICON_DIR}${name}_shard.svg" alt="${name} shard">`;
+    return untitled_elemental_shard_icon(name, get_elemental_shard_icon_name(name));
+}
+
+function untitled_realm_remnant_icon(title = "") {
+    return `<img class="alignment_icon elemental_shard_icon" src="${CURRENCY_ICON_DIR}realm_remnant.svg" alt="realm remnants"${title ? ` title="${title}"` : ""}>`;
 }
 
 function realm_remnant_icon() {
-    return `<img class="alignment_icon elemental_shard_icon" src="${CURRENCY_ICON_DIR}realm_remnant.svg" alt="realm remnants">`;
+    return untitled_realm_remnant_icon(REALM_REMNANT_ICON_NAME);
 }
 
 // hold to autobuy: buys at 0.5s and 1s, then each gap is ×0.88 the last
@@ -188,10 +232,32 @@ function set_buy_button(button, buy) {
 }
 
 const mouseover_hold_stops = [];
+let latched_hold = null; // touch devices: {element, stop} of the one thing a tap left held
 
-// Mouseover mode: hovering holds. Call after the element's own hold listeners, so a click's mouseup re-holds
+function release_latched_hold() {
+    latched_hold?.stop();
+    latched_hold = null;
+}
+
+// Mouseover mode: hovering holds. Call after the element's own hold listeners, so a click's mouseup re-holds.
+// On touch devices there's no hover, so instead a tap latches the hold until the next tap on it or on another holdable
 function add_mouseover_hold(element, start, stop) {
     mouseover_hold_stops.push(stop);
+    if (is_touch_device) {
+        element.addEventListener("touchend", event => {
+            if (!is_mouseover_mode) {
+                return;
+            }
+            event.preventDefault(); // no emulated mouse events after the tap: their mouseup would release the latch
+            const was_latched = latched_hold?.element === element;
+            release_latched_hold();
+            if (!was_latched) {
+                latched_hold = {element, stop};
+                setTimeout(start); // after every other touchend listener, which release the normal hold
+            }
+        });
+        return;
+    }
     element.addEventListener("mouseenter", () => {
         if (is_mouseover_mode) {
             start();

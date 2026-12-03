@@ -29,14 +29,14 @@ const INFUSIONS = {
         icon: "expand.svg",
         base_cost: 1.5e3,
         get_per_level: () => 1.3,
-        effect: "max Elemental Essence",
+        effect: "max Core Essence",
     },
     recharge: {
         name: "Recharge",
         icon: "recharge.svg",
         base_cost: 2e3,
         get_per_level: () => 1.15,
-        effect: "Elemental Essence gain",
+        effect: "Core Essence gain",
     },
     etch: { // shown as "Focus"
         name: "Focus",
@@ -61,7 +61,8 @@ const INFUSION_COST_GROWTH = 2;
 
 function get_infusion_cost(id) {
     const infusion = INFUSIONS[id];
-    return infusion.base_cost * Math.pow(INFUSION_COST_GROWTH, get_infusion_level(id));
+    return infusion.base_cost * Math.pow(INFUSION_COST_GROWTH, get_infusion_level(id))
+        / (has_remnant_upgrade("expand_3") ? get_defrag_multiplier() : 1);
 }
 
 function get_infusion_per_level(id) {
@@ -79,7 +80,8 @@ const get_infusion_capacity_multiplier = () => get_infusion_multiplier("expand")
 const get_focus_exp_multiplier = () => is_node_researched("origin") ? get_infusion_multiplier("etch") : 1;
 const get_recharge_core_multiplier = () => get_infusion_multiplier("recharge");
 const get_best_rune_level_product = () => Object.values(player.all_time_best.rune_levels).reduce((product, level) => product * level, 1);
-const get_quintessence_per_sec = () => player.alignment ? get_best_rune_level_product() / QUINTESSENCE_LEVEL_PRODUCT_DIVISOR : 0;
+const get_quintessence_per_sec = () => player.alignment
+    ? get_best_rune_level_product() / QUINTESSENCE_LEVEL_PRODUCT_DIVISOR * get_learn_2_quintessence_multiplier() : 0;
 
 function quintessence_tick(dt) {
     player.quintessence += get_quintessence_per_sec() * dt / 1000;
@@ -142,13 +144,15 @@ function get_quintessence_gain_html() {
         const is_record = level > 0 && level >= best(name);
         return `<td${is_record ? ` class="is_record"` : ""}>${format_number(level)}</td>`;
     };
+    const learn_2 = get_learn_2_quintessence_multiplier();
     const factors = QUINTESSENCE_RUNES.map(name => format_number(best(name))).join(" × ");
+    const multiplier = learn_2 > 1 ? ` × ${format_number(learn_2, 2)}` : "";
     return `<table class="quintessence_table">` +
         `<tr><th></th>${cells(name => `<td>${rune_icon(name)}</td>`)}</tr>` +
         `<tr><th>Now</th>${cells(now_cell)}</tr>` +
         `<tr><th>Best</th>${cells(name => `<td>${format_number(best(name))}</td>`)}</tr>` +
         `</table>` +
-        `<p class="quintessence_formula">${factors} / ${QUINTESSENCE_LEVEL_PRODUCT_DIVISOR / 1e3}K =+${format_number(get_quintessence_per_sec(), 2)}/s</p>`;
+        `<p class="quintessence_formula">${factors} / ${QUINTESSENCE_LEVEL_PRODUCT_DIVISOR / 1e3}K${multiplier} =+${format_number(get_quintessence_per_sec(), 2)}/s</p>`;
 }
 
 const infusion_cards = Object.keys(INFUSIONS).map(create_infusion_card);

@@ -27,12 +27,11 @@ const FORGE_SHARDS_PER_ORDER = 3;
 const get_shard_formula_multiplier = () => is_node_researched("merge_1") ? FORGE_SHARDS_PER_ORDER : CONDENSE_SHARDS_PER_ORDER;
 
 function get_condense_shards(energy) {
-    const effective = energy * get_defrag_multiplier();
-    return effective < CONDENSE_MIN_ENERGY ? 0 : 1 + Math.floor((Math.log10(effective) - CONDENSE_MIN_LOG10) * get_shard_formula_multiplier());
+    return energy < CONDENSE_MIN_ENERGY ? 0 : 1 + Math.floor((Math.log10(energy) - CONDENSE_MIN_LOG10) * get_shard_formula_multiplier());
 }
 
 function get_energy_for_shards(shards) {
-    let energy = Math.pow(10, CONDENSE_MIN_LOG10 + Math.max(0, shards - 1) / get_shard_formula_multiplier()) / get_defrag_multiplier();
+    let energy = Math.pow(10, CONDENSE_MIN_LOG10 + Math.max(0, shards - 1) / get_shard_formula_multiplier());
     while (get_condense_shards(energy) < shards) {
         energy *= 1 + 1e-12; // rounding in log10 can land just under the boundary
     }
@@ -78,7 +77,9 @@ function reset_condense_layer(keep_upgrades = false, is_energy_only = false) {
     stop_generator();
 
     player.crystals_bought = 0;
-    player.extra_crystals = 0;
+    if (!keep_upgrades) {
+        player.extra_crystals = 0; // Crystalline Lattice's grown crystals stay with the upgrades (Expedite 1)
+    }
     player.crystal_skip_primed = 0;
     player.air_rush_uses = 0;
     are_crystals_generating = false;

@@ -154,7 +154,7 @@ function show_offline_popup(away_ms, before, after) {
     }
     if (after.core_fill > before.core_fill) {
         const is_full = after.core_fill >= get_core_capacity();
-        lines.push(`+${format_number(after.core_fill - before.core_fill)} Elemental Essence${is_full ? " (full)" : ""}`);
+        lines.push(`+${format_number(after.core_fill - before.core_fill)} Core Essence${is_full ? " (full)" : ""}`);
     }
     for (const name of Object.keys(after.runes)) {
         const gained = after.runes[name].exp - before.runes[name].exp;

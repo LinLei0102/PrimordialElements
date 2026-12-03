@@ -74,18 +74,16 @@ const runic_upgrades = {
     ),
     "up005": new Upgrade(
         "Runic Literacy",
-        `Right-click a rune to start studying it.<br> Studied rune gains [5 × ${shard_icon()}] exp/sec`,
+        `${is_touch_device ? "Tap a rune's STUDY button" : "Right-click a rune"} to start studying it.<br> Studied rune gains [5 × ${shard_icon()}] exp/sec`,
         [new ResourceRequirement("Energy", 500e3)]
     ),
     "up006": new Upgrade(
         "Defragmentation",
-        () => `Requirements for next ${shard_icon()},<br>Power, crystal and ticks/sec upgrade costs` +
-            (has_remnant_upgrade("expand_3") ? `,<br>and rune level up requirements` : ``) + `<br>are divided by ` +
+        () => `Rune level up requirements are divided<br>by ` +
             // the same value as get_defrag_multiplier, shown before it's bought too
-            `${format_number(1 + (20 + 2 * ["fire", "earth", "air", "water"].reduce((sum, rune) => sum + rune_level(rune), 0)) / 100, 2)}`,
-        [new ResourceRequirement("Energy", 2e6)],
-        "default",
-        `1.2 + 0.02 × (${["fire", "earth", "air", "water"].map(rune_icon).join("")})`
+            `${format_number(1 + (20 + 2 * ["fire", "earth", "air", "water"].reduce((sum, rune) => sum + rune_level(rune), 0)) / 100, 2)} ` +
+            `[1.2 + 0.02 × (${["fire", "earth", "air", "water"].map(rune_icon).join("")})]`,
+        [new ResourceRequirement("Energy", 2e6)]
     ),
 }
 
@@ -123,20 +121,20 @@ const RESERVATION_BASE_CAPACITY_PER_INFUSION = 2500;
 const water_tribute_upgrades = {
     "water_up001": new Upgrade(
         "Runic Expansion",
-        "Rune exp multiplied by Elemental Essence gathered this Cataclysm",
+        "Rune exp multiplied by Core Essence gathered this Cataclysm",
         [new ResourceRequirement("Energy", 1e8)],
         "water",
-        `×(1 + log10(1 + Elemental Essence gathered / ${format_number(RUNIC_EXPANSION_GATHERED_DIVISOR)}))`
+        `×(1 + log10(1 + Core Essence gathered / ${format_number(RUNIC_EXPANSION_GATHERED_DIVISOR)}))`
     ),
     "water_up002": new Upgrade(
         "High Tide",
-        `+[${HIGH_TIDE_PERCENT_PER_LEVEL}% × ${rune_icon("water")}] all Essence unleashed above ${(1 - HIGH_TIDE_CORE_SHARE) * 100}% Elemental Essence`,
+        `+[${HIGH_TIDE_PERCENT_PER_LEVEL}% × ${rune_icon("water")}] all Essence unleashed above ${(1 - HIGH_TIDE_CORE_SHARE) * 100}% Core Essence`,
         [new ResourceRequirement("Energy", 1e9)],
         "water"
     ),
     "water_up003": new Upgrade(
         "Reservation",
-        `+[${format_number(RESERVATION_BASE_CAPACITY_PER_INFUSION)} × infusion levels] max Elemental Essence, before all multipliers`,
+        `+[${format_number(RESERVATION_BASE_CAPACITY_PER_INFUSION)} × infusion levels] max Core Essence, before all multipliers`,
         [new ResourceRequirement("Energy", 1e10)],
         "water"
     ),
@@ -189,13 +187,13 @@ const fire_tribute_upgrades = {
     ),
     "fire_up002": new Upgrade(
         "Thermal Pressure",
-        `+[${THERMAL_PRESSURE_PERCENT_PER_LEVEL}% × ${rune_icon("fire")}] all Essence unleashed below ${THERMAL_PRESSURE_CORE_SHARE * 100}% Elemental Essence`,
+        `+[${THERMAL_PRESSURE_PERCENT_PER_LEVEL}% × ${rune_icon("fire")}] all Essence unleashed below ${THERMAL_PRESSURE_CORE_SHARE * 100}% Core Essence`,
         [new ResourceRequirement("Energy", 1e9)],
         "fire"
     ),
     "fire_up003": new Upgrade(
         "Ignition",
-        `+[${IGNITION_PERCENT_PER_INFUSION}% × infusion levels] Elemental Essence gain`,
+        `+[${IGNITION_PERCENT_PER_INFUSION}% × infusion levels] Core Essence gain`,
         [new ResourceRequirement("Energy", 1e10)],
         "fire"
     ),
@@ -305,20 +303,22 @@ function get_current_upgrade_effect(upgrade_id) {
 }
 
 const power_bought_count_element = document.getElementById("power_bought_count");
+const max_speed_upgrade_element = document.getElementById("max_speed_upgrade");
+const min_speed_upgrade_element = document.getElementById("min_speed_upgrade");
 
 function unlock_upgrades() {
     fade_in(upgrades_container);
     fade_in(extra_tabs_buttons_container);
     fade_in(power_bought_count_element);
-    fade_in(max_speed_upgrade_button);
-    fade_in(min_speed_upgrade_button);
+    fade_in(max_speed_upgrade_element);
+    fade_in(min_speed_upgrade_element);
 }
 if (!player.unlocked_goals.includes("go002")) {
     hide_element(upgrades_container);
     hide_element(extra_tabs_buttons_container);
     hide_element(power_bought_count_element);
-    hide_element(max_speed_upgrade_button);
-    hide_element(min_speed_upgrade_button);
+    hide_element(max_speed_upgrade_element);
+    hide_element(min_speed_upgrade_element);
 }
 
 function format_upgrade_effect(upgrade_id) {
@@ -338,7 +338,7 @@ function format_upgrade_effect(upgrade_id) {
             return "Currently /" + format_number(effect, 2); // "/": ÷ looks like + in Roboto Mono
         case "up005": {
             const target = player.study_target;
-            return target ? `Currently studying ${rune_icon(target)} ${target} (+${format_number(get_rune_exp_value(effect, target), 2)} exp/sec)` : "Currently: right-click a rune";
+            return target ? `Currently studying ${rune_icon(target)} ${target} (+${format_number(get_rune_exp_value(effect, target), 2)} exp/sec)` : `Currently: ${is_touch_device ? "tap a rune's STUDY button" : "right-click a rune"}`;
         }
         case "air_up001":
             return `Currently +${format_number(get_tailwind_exp_percent())}% rune exp`;
@@ -362,7 +362,7 @@ function format_upgrade_effect(upgrade_id) {
             return `Currently ×${format_number(get_smelting_multiplier(), 2)} rune exp${is_attunement_fire_active() ? " (doubled)" : ""}`;
         }
         case "fire_up003":
-            return `Currently +${format_number(IGNITION_PERCENT_PER_INFUSION * get_total_infusion_levels())}% Elemental Essence gain`;
+            return `Currently +${format_number(IGNITION_PERCENT_PER_INFUSION * get_total_infusion_levels())}% Core Essence gain`;
         case "earth_up003":
             return `Currently +${format_number((get_stabilisation_multiplier() - 1) * 100, 1)}%`;
     }

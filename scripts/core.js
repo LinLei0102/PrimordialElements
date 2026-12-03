@@ -16,7 +16,7 @@ const AIR_CORE_BASE_PER_SEC = 20;
 const AIR_CORE_PER_TICK = 0.5;
 const EARTH_CORE_BASE_PER_SEC = 20;
 const EARTH_CORE_PER_CRYSTAL = 0.4;
-// 20 × (1 + current Elemental Essence / 20K)^0.6
+// 20 × (1 + current Core Essence / 20K)^0.6
 const WATER_CORE_BASE_PER_SEC = 20;
 const WATER_CORE_SCALE = 2e4;
 const WATER_CORE_EXPONENT = 0.6;
@@ -61,7 +61,7 @@ function get_core_formula_text() {
     const formulas = {
         air: `${AIR_CORE_BASE_PER_SEC} + ${AIR_CORE_PER_TICK} per Engine tick`,
         earth: `${EARTH_CORE_BASE_PER_SEC} + ${EARTH_CORE_PER_CRYSTAL} × crystals while crystals are active`,
-        water: `${WATER_CORE_BASE_PER_SEC} × (1 + Elemental Essence / ${format_number(WATER_CORE_SCALE)})^${WATER_CORE_EXPONENT}`,
+        water: `${WATER_CORE_BASE_PER_SEC} × (1 + Core Essence / ${format_number(WATER_CORE_SCALE)})^${WATER_CORE_EXPONENT}`,
         fire: `${FIRE_CORE_FULL_PER_SEC} × ${1 + FIRE_CORE_MISSING_BOOST} / (${1 + FIRE_CORE_MISSING_BOOST} - ${FIRE_CORE_MISSING_BOOST} × ${format_number(Math.round(100 - get_core_fill_percent()))}% missing)`,
     };
     const formula = formulas[player.alignment];

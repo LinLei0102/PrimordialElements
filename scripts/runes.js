@@ -330,7 +330,7 @@ const EARTH_ACTUATION_PERCENT_PER_LEVEL = 0.05;
 
 const get_water_fill_percent = L => Math.min(100, WATER_FILL_PERCENT_PER_LEVEL * L);
 const water_fill_effect = new RuneEffect("water_100", "water", LV100_LEVEL,
-    L => `Fill ${format_number(get_water_fill_percent(L), 1)}% [${WATER_FILL_PERCENT_PER_LEVEL}% × ${rune_icon("water")}] of max Elemental Essence`,
+    L => `Fill ${format_number(get_water_fill_percent(L), 1)}% [${WATER_FILL_PERCENT_PER_LEVEL}% × ${rune_icon("water")}] of max Core Essence`,
     {
         cooldown_s: LV100_COOLDOWN_S,
         on_activate: () => {
@@ -338,7 +338,7 @@ const water_fill_effect = new RuneEffect("water_100", "water", LV100_LEVEL,
             player.core_fill = Math.min(capacity, player.core_fill + capacity * get_water_fill_percent(rune_level("water")) / 100);
         },
     },
-    L => `Fill ${format_number(get_water_fill_percent(L), 1)}% of max Elemental Essence`);
+    L => `Fill ${format_number(get_water_fill_percent(L), 1)}% of max Core Essence`);
 
 // through unleash(), so High Tide, Thermal Pressure and fire Tribute 5 still count
 const fire_dump_effect = new RuneEffect("fire_100", "fire", LV100_LEVEL,
@@ -546,6 +546,10 @@ function add_activate_button(effect) {
     action.className = "rune_effect_action";
     action.appendChild(button);
     add_auto_active_listener(action, effect);
+    if (is_touch_device) {
+        effect.row.auto_button = create_corner_button("auto_active_button", "AUTO", () => toggle_auto_active(effect));
+        action.appendChild(effect.row.auto_button);
+    }
     effect.row.element.appendChild(action);
 }
 
@@ -638,7 +642,7 @@ function render_activate_button(effect, button) {
     const ready_in_ms = effect.get_ready_in_ms();
     let label = "Activate";
     if (!effect.is_unlocked()) {
-        set_text(button.label_element, `Needs Lv ${effect.unlock_level}`);
+        set_text(button.label_element, `Reach lvl ${effect.unlock_level}`);
         button.disabled = true;
         return;
     }
@@ -654,10 +658,15 @@ function render_activate_button(effect, button) {
     set_text(button.label_element, label);
     button.disabled = ready_in_ms > 0 || effect.is_primed();
     button.classList.toggle("is_auto", is_auto_active(effect));
+    const auto_button = effect.row?.auto_button;
+    if (auto_button) {
+        auto_button.hidden = !has_auto_active();
+        auto_button.classList.toggle("is_selected", is_auto_active(effect));
+    }
 }
 
 // Learn 2: one rune Active fires itself whenever it's ready
-const has_auto_active = () => has_remnant_upgrade("expand_2");
+const has_auto_active = () => has_remnant_upgrade("automate_3");
 const is_auto_active = effect => has_auto_active() && player.auto_active === effect.id;
 const activatable_rune_effects = Object.values(rune_effects).flat().filter(effect => effect.activatable);
 const get_rune_effect_by_id = id => Object.values(rune_effects).flat().find(effect => effect.id === id) ?? null;
@@ -670,8 +679,12 @@ function add_auto_active_listener(element, effect) {
         }
         event.preventDefault();
         event.stopPropagation(); // not the rune tile's Runic Literacy pick
-        player.auto_active = player.auto_active === effect.id ? null : effect.id;
+        toggle_auto_active(effect);
     });
+}
+
+function toggle_auto_active(effect) {
+    player.auto_active = player.auto_active === effect.id ? null : effect.id;
 }
 
 function auto_active_tick() {
@@ -753,7 +766,7 @@ class Rune {
     get_fill_requirement(level = this.player_rune_object.level) {
         let requirement = 100;
         requirement *= Math.pow(1.3, level);
-        return requirement / (has_remnant_upgrade("expand_3") ? get_defrag_multiplier() : 1);
+        return requirement / get_defrag_multiplier();
     }
 
     get_total_exp() {
@@ -826,13 +839,17 @@ for (const rune_object of Object.values(all_runes)) {
     element.addEventListener("touchend", stop_channeling_rune, false);
     add_mouseover_hold(element, channel_rune, stop_channeling_rune);
 
-    // Runic Literacy: right-click picks the studied rune
+    // Runic Literacy: right-click (or the STUDY corner button on touch devices) picks the studied rune
     element.addEventListener("contextmenu", event => {
         if (player.bought_upgrades.includes("up005")) {
             event.preventDefault();
             player.study_target = rune_object.name;
         }
     });
+    if (is_touch_device) {
+        rune_object.study_button = create_corner_button("rune_study_button", "STUDY", () => { player.study_target = rune_object.name; });
+        element.appendChild(rune_object.study_button);
+    }
 }
 
 function runes_tick(dt) {
@@ -859,7 +876,7 @@ new ResizeObserver(() => {
     is_air_wind_snap_needed = true;
 }).observe(document.getElementById("runes_grid"));
 function render_air_wind() {
-    if (player.runes.air.revealed_effects === 0) {
+    if (player.runes.air.revealed_effects === 0 || !rune_effects.air[0].is_unlocked()) {
         // by the class, not air_wind_shown_target: a resize clears that (to re-measure) while the swirl stays shown
         if (air_wind_element.classList.contains("is_visible")) {
             air_wind_element.classList.remove("is_visible");
@@ -931,6 +948,10 @@ function runes_render() {
         rune_object.render();
         rune_object.render_effects();
         rune_object.rune_element.classList.toggle("is_studied", is_studying && player.study_target === rune_object.name);
+        if (rune_object.study_button) {
+            rune_object.study_button.hidden = !is_studying;
+            rune_object.study_button.classList.toggle("is_selected", player.study_target === rune_object.name);
+        }
         rune_object.rune_element.classList.toggle("is_empowered", get_tribute_exp_multiplier(rune_object.name) > 1);
     }
     const any_unrevealed = Object.values(all_runes).some(rune_object => {

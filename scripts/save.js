@@ -26,22 +26,71 @@ skip_offline_checkbox.onchange = () => {
 
 const MOUSEOVER_MODE_KEY = "primordial_elements_mouseover_mode";
 const mouseover_mode_checkbox = document.getElementById("mouseover_mode_checkbox");
-let is_mouseover_mode = false;
+let stored_mouseover_mode = null;
 try {
-    is_mouseover_mode = localStorage.getItem(MOUSEOVER_MODE_KEY) === "1";
+    stored_mouseover_mode = localStorage.getItem(MOUSEOVER_MODE_KEY);
 }
 catch (error) {}
+let is_mouseover_mode = stored_mouseover_mode !== "0";
 mouseover_mode_checkbox.checked = is_mouseover_mode;
-mouseover_mode_checkbox.onchange = () => {
-    is_mouseover_mode = mouseover_mode_checkbox.checked;
-    if (!is_mouseover_mode) {
+
+function set_mouseover_mode(enabled) {
+    is_mouseover_mode = enabled;
+    mouseover_mode_checkbox.checked = enabled;
+    if (!enabled) {
         mouseover_hold_stops.forEach(stop => stop());
+        latched_hold = null;
     }
     try {
-        localStorage.setItem(MOUSEOVER_MODE_KEY, is_mouseover_mode ? "1" : "0");
+        localStorage.setItem(MOUSEOVER_MODE_KEY, enabled ? "1" : "0");
     }
     catch (error) {}
+}
+mouseover_mode_checkbox.onchange = () => set_mouseover_mode(mouseover_mode_checkbox.checked);
+
+// touch devices: the same setting, as tap-to-toggle holding (see add_mouseover_hold)
+if (is_touch_device) {
+    document.getElementById("mouseover_mode_label").textContent = "Tap mode: tapping toggles holding";
+    document.getElementById("welcome_hover_label").textContent = "Tapping toggles holding";
+    document.querySelectorAll(".hold_mode_short").forEach(element => { element.textContent = "tap-to-hold"; });
+}
+
+// phones: the Resets and Actives boxes fold to one line (style.css only folds them on narrow screens)
+const FOLDED_PANELS_KEY = "primordial_elements_folded_panels";
+let folded_panel_ids = [];
+try {
+    folded_panel_ids = JSON.parse(localStorage.getItem(FOLDED_PANELS_KEY)) ?? [];
+}
+catch (error) {}
+for (const panel of document.querySelectorAll(".foldable")) {
+    const toggle = panel.querySelector(".fold_toggle");
+    const set_folded = folded => {
+        panel.classList.toggle("is_folded", folded);
+        toggle.textContent = folded ? "▸" : "▾";
+    };
+    set_folded(folded_panel_ids.includes(panel.id));
+    toggle.addEventListener("click", () => {
+        const folded = !panel.classList.contains("is_folded");
+        set_folded(folded);
+        folded_panel_ids = folded ? [...folded_panel_ids, panel.id] : folded_panel_ids.filter(id => id !== panel.id);
+        try {
+            localStorage.setItem(FOLDED_PANELS_KEY, JSON.stringify(folded_panel_ids));
+        }
+        catch (error) {}
+    });
+}
+
+// first visit: no choice stored yet, so ask (hover-to-hold is the default)
+const welcome_modal = document.getElementById("welcome_modal");
+const welcome_ok_button = document.getElementById("welcome_ok_button");
+welcome_ok_button.onclick = () => {
+    set_mouseover_mode(document.getElementById("welcome_hover_radio").checked);
+    welcome_modal.hidden = true;
 };
+if (stored_mouseover_mode === null) {
+    welcome_modal.hidden = false;
+    welcome_ok_button.focus();
+}
 
 function capture_engine_state() {
     player.engine_state = {

@@ -16,10 +16,10 @@ const get_air_shard_speed_multiplier = () => get_shard_percent_multiplier("air")
 const get_earth_shard_free_crystals = () => EARTH_SHARD_FREE_CRYSTALS * get_shard_count("earth");
 
 const SHARD_BONUS_TEXTS = {
-    fire: {per: SHARD_PERCENT_PER, unit: "%", label: "Elemental Essence/sec"},
+    fire: {per: SHARD_PERCENT_PER, unit: "%", label: "Core Essence/sec"},
     earth: {per: EARTH_SHARD_FREE_CRYSTALS, unit: "", label: "free crystals"},
     air: {per: SHARD_PERCENT_PER, unit: "%", label: "ticks/sec"},
-    water: {per: WATER_SHARD_PERCENT_PER, unit: "%", label: "max Elemental Essence"},
+    water: {per: WATER_SHARD_PERCENT_PER, unit: "%", label: "max Core Essence"},
 };
 
 function get_shard_bonus_text_html(name) {
