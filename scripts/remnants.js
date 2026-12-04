@@ -7,31 +7,28 @@ const remnants_columns_element = document.getElementById("remnants_columns");
 const REMNANT_ROW_COSTS = [1, 5, 10, 20];
 const LEARN_1_EXP_PERCENT_PER_CATACLYSM = 10;
 const LEARN_2_QUINTESSENCE_PERCENT_PER_CATACLYSM = 5;
-// get_current (optional) replaces the price once bought; requires: the card above
-const placeholder_item = (column, row) =>
-    ({id: `${column}_${row + 1}`, description: "TBD", cost: REMNANT_ROW_COSTS[row], requires: row > 0 ? `${column}_${row}` : null});
-const placeholder_items = column => REMNANT_ROW_COSTS.map((cost, row) => placeholder_item(column, row));
+// get_current (optional) replaces the price once bought
 const REMNANT_SHOP = {
     expedite: {title: "EXPEDITE", items: [
-        {id: "expedite_1", description: "Keep bought Upgrades on Compress", cost: REMNANT_ROW_COSTS[0], requires: null},
-        {id: "expedite_2", description: "Keep half of bought Acceleration upgrades on Cataclysm", cost: REMNANT_ROW_COSTS[1], requires: "expedite_1"},
-        {id: "expedite_3", description: "Keep 1 level of every rune on Cataclysm", cost: REMNANT_ROW_COSTS[2], requires: "expedite_2"},
-        {id: "expedite_4", description: "Compress only resets Energy", cost: REMNANT_ROW_COSTS[3], requires: "expedite_3"},
+        {id: "expedite_1", description: "Keep bought Upgrades on Compress", cost: REMNANT_ROW_COSTS[0]},
+        {id: "expedite_2", description: "Keep half of bought Acceleration upgrades on Cataclysm", cost: REMNANT_ROW_COSTS[1]},
+        {id: "expedite_3", description: "Keep 1 level of every rune on Cataclysm", cost: REMNANT_ROW_COSTS[2]},
+        {id: "expedite_4", description: "Compress only resets Energy", cost: REMNANT_ROW_COSTS[3]},
     ]},
     automate: {title: "AUTOMATE", items: [
-        {id: "automate_1", description: "Auto-buy toggles for Power and tick speed upgrades", cost: REMNANT_ROW_COSTS[0], requires: null},
-        {id: "automate_2", description: "Auto-buy toggles for Crystals and Upgrades", cost: REMNANT_ROW_COSTS[1], requires: "automate_1"},
-        {id: "automate_3", description: `${is_touch_device ? "Tap AUTO next to a rune Active" : "Right-click a rune Active"} to auto-activate it (at most one)`, cost: REMNANT_ROW_COSTS[2], requires: "automate_2",
+        {id: "automate_1", description: "Auto-buy toggles for Power and tick speed upgrades", cost: REMNANT_ROW_COSTS[0]},
+        {id: "automate_2", description: "Auto-buy toggles for Crystals and Upgrades", cost: REMNANT_ROW_COSTS[1]},
+        {id: "automate_3", description: `${is_touch_device ? "Tap AUTO next to a rune Active" : "Right-click a rune Active"} to auto-activate it (at most one)`, cost: REMNANT_ROW_COSTS[2],
             get_current: get_auto_active_text},
-        {id: "automate_4", description: "Toggle to auto-Unleash", cost: REMNANT_ROW_COSTS[3], requires: "automate_3"},
+        {id: "automate_4", description: "Toggle to auto-Unleash", cost: REMNANT_ROW_COSTS[3]},
     ]},
     expand: {title: "LEARN", items: [
-        {id: "expand_1", description: `+${LEARN_1_EXP_PERCENT_PER_CATACLYSM}% rune exp gain per Cataclysm (all time)`, cost: REMNANT_ROW_COSTS[0], requires: null,
+        {id: "expand_1", description: `+${LEARN_1_EXP_PERCENT_PER_CATACLYSM}% rune exp gain per Cataclysm (all time)`, cost: REMNANT_ROW_COSTS[0],
             get_current: () => `Currently ×${format_number(get_learn_1_exp_multiplier(), 2)}`},
-        {id: "expand_2", description: `+${LEARN_2_QUINTESSENCE_PERCENT_PER_CATACLYSM}% Quintessence gain per Cataclysm (all time)`, cost: REMNANT_ROW_COSTS[1], requires: "expand_1",
+        {id: "expand_2", description: `+${LEARN_2_QUINTESSENCE_PERCENT_PER_CATACLYSM}% Quintessence gain per Cataclysm (all time)`, cost: REMNANT_ROW_COSTS[1],
             get_current: () => `Currently ×${format_number(get_learn_2_quintessence_multiplier(), 2)}`},
-        {id: "expand_3", description: "Defragmentation also affects Infusion costs", cost: REMNANT_ROW_COSTS[2], requires: "expand_2"},
-        {id: "expand_4", description: "Auto-buy toggle for Infusions", cost: REMNANT_ROW_COSTS[3], requires: "expand_3"},
+        {id: "expand_3", description: "Defragmentation also affects Infusion costs", cost: REMNANT_ROW_COSTS[2]},
+        {id: "expand_4", description: "Auto-buy toggle for Infusions", cost: REMNANT_ROW_COSTS[3]},
     ]},
 };
 const REMNANT_ITEMS = Object.fromEntries(Object.values(REMNANT_SHOP).flatMap(column => column.items).map(item => [item.id, item]));
@@ -57,13 +54,9 @@ function get_auto_active_text() {
     return `Currently: ${rune}[${effect.unlock_level}]`;
 }
 
-function is_remnant_upgrade_revealed(id) {
-    const requires = REMNANT_ITEMS[id].requires;
-    return requires === null || has_remnant_upgrade(requires);
-}
-
+// any row, in any order: only the price gates it
 function can_buy_remnant_upgrade(id) {
-    return !has_remnant_upgrade(id) && is_remnant_upgrade_revealed(id) && player.realm_remnants >= REMNANT_ITEMS[id].cost;
+    return !has_remnant_upgrade(id) && player.realm_remnants >= REMNANT_ITEMS[id].cost;
 }
 
 function buy_remnant_upgrade(id) {

@@ -43,7 +43,7 @@ const base_upgrades = {
     ),
     "up002": new Upgrade(
         "Crystalline Lattice",
-        () => `A bonus crystal grows every ${format_number(get_crystal_growth_period_s())} seconds. <br> This can go up to ${format_number(get_lattice_per_5_bought(), 2)} per ` +
+        () => `A bonus crystal grows every ${format_trimmed(get_crystal_growth_period_s(), 2)} seconds. <br> This can go up to ${format_trimmed(get_lattice_per_5_bought(), 2)} per ` +
             `${LATTICE_BOUGHT_PER_CRYSTAL} bought.`,
         [new ResourceRequirement("Energy", 2e4)]
     ),
@@ -79,7 +79,7 @@ const runic_upgrades = {
     ),
     "up006": new Upgrade(
         "Defragmentation",
-        () => `Rune level up requirements are divided<br>by ` +
+        () => `Rune level up requirements${has_remnant_upgrade("expand_3") ? " and Infusion costs" : ""} are divided<br>by ` +
             // the same value as get_defrag_multiplier, shown before it's bought too
             `${format_number(1 + (20 + 2 * ["fire", "earth", "air", "water"].reduce((sum, rune) => sum + rune_level(rune), 0)) / 100, 2)} ` +
             `[1.2 + 0.02 × (${["fire", "earth", "air", "water"].map(rune_icon).join("")})]`,
@@ -113,22 +113,28 @@ const air_tribute_upgrades = {
     ),
 }
 
-const RUNIC_EXPANSION_GATHERED_DIVISOR = 5e4;
-const HIGH_TIDE_PERCENT_PER_LEVEL = 2;
-const HIGH_TIDE_CORE_SHARE = 0.25;
-const get_high_tide_unleash_multiplier = () => 1 + HIGH_TIDE_PERCENT_PER_LEVEL / 100 * rune_level("water");
+const RUNIC_EXPANSION_CAPACITY_DIVISOR = 5e4;
+// one wave, two bonuses in opposite phase: Core gain peaks while the Unleash bonus bottoms out
+const EBB_AND_FLOW_PERCENT_PER_LEVEL = 1;
+const EBB_AND_FLOW_PERIOD_S = 30;
+const get_ebb_and_flow_phase = () => (1 - Math.cos(2 * Math.PI * now_ms() / (EBB_AND_FLOW_PERIOD_S * 1000))) / 2;
+const get_ebb_and_flow_max_percent = () => has_upgrade("water_up002") ? EBB_AND_FLOW_PERCENT_PER_LEVEL * rune_level("water") : 0;
+const get_ebb_and_flow_core_percent = () => get_ebb_and_flow_max_percent() * get_ebb_and_flow_phase();
+const get_ebb_and_flow_unleash_percent = () => get_ebb_and_flow_max_percent() * (1 - get_ebb_and_flow_phase());
 const RESERVATION_BASE_CAPACITY_PER_INFUSION = 2500;
 const water_tribute_upgrades = {
     "water_up001": new Upgrade(
         "Runic Expansion",
-        "Rune exp multiplied by Core Essence gathered this Cataclysm",
+        "Rune exp multiplied by max Core Essence",
         [new ResourceRequirement("Energy", 1e8)],
         "water",
-        `×(1 + log10(1 + Core Essence gathered / ${format_number(RUNIC_EXPANSION_GATHERED_DIVISOR)}))`
+        `×(1 + log10(1 + max Core Essence / ${format_number(RUNIC_EXPANSION_CAPACITY_DIVISOR)}))`
     ),
     "water_up002": new Upgrade(
-        "High Tide",
-        `+[${HIGH_TIDE_PERCENT_PER_LEVEL}% × ${rune_icon("water")}] all Essence unleashed above ${(1 - HIGH_TIDE_CORE_SHARE) * 100}% Core Essence`,
+        "Ebb and Flow",
+        `+[0 – ${EBB_AND_FLOW_PERCENT_PER_LEVEL}% × ${rune_icon("water")}] Core Essence gain<br>` +
+            `+[0 – ${EBB_AND_FLOW_PERCENT_PER_LEVEL}% × ${rune_icon("water")}] all Essence unleashed<br>` +
+            `in opposite waves over ${EBB_AND_FLOW_PERIOD_S}s`,
         [new ResourceRequirement("Energy", 1e9)],
         "water"
     ),
@@ -156,7 +162,7 @@ const earth_tribute_upgrades = {
     ),
     "earth_up002": new Upgrade(
         "Geological Activity",
-        () => `+${format_number(GEOLOGICAL_ACTIVITY_PERCENT_PER_LEVEL * rune_level("earth"))}% max crystals from Crystalline Lattice`,
+        () => `+${format_number(GEOLOGICAL_ACTIVITY_PERCENT_PER_LEVEL * rune_level("earth"))}% max crystals and growth speed of Crystalline Lattice`,
         [new ResourceRequirement("Energy", 1e9)],
         "earth",
         `+${GEOLOGICAL_ACTIVITY_PERCENT_PER_LEVEL}% × ${rune_icon("earth")}`
@@ -210,7 +216,7 @@ function has_upgrade(upgrade_id) {
     return player.bought_upgrades.includes(upgrade_id);
 }
 
-const get_runic_expansion_multiplier = () => has_upgrade("water_up001") ? 1 + Math.log10(1 + player.core_gathered / RUNIC_EXPANSION_GATHERED_DIVISOR) : 1;
+const get_runic_expansion_multiplier = () => has_upgrade("water_up001") ? 1 + Math.log10(1 + get_core_capacity() / RUNIC_EXPANSION_CAPACITY_DIVISOR) : 1;
 const get_reservation_base_capacity = () => has_upgrade("water_up003") ? RESERVATION_BASE_CAPACITY_PER_INFUSION * get_total_infusion_levels() : 0;
 const get_total_rune_levels = () => ["fire", "earth", "air", "water"].reduce((total, name) => total + rune_level(name), 0);
 const get_tailwind_exp_percent = () => has_upgrade("air_up001") ? TAILWIND_EXP_PERCENT_PER_SQRT_TICK * Math.sqrt(generator_speed) : 0;
@@ -349,13 +355,13 @@ function format_upgrade_effect(upgrade_id) {
         case "water_up001":
             return `Currently ×${format_number(get_runic_expansion_multiplier(), 2)} rune exp`;
         case "water_up002":
-            return `Currently ×${format_number(get_high_tide_unleash_multiplier(), 2)}`;
+            return `Currently +${format_number(get_ebb_and_flow_core_percent())}% gain, +${format_number(get_ebb_and_flow_unleash_percent())}% unleashed`;
         case "water_up003":
             return `Currently +${format_number(get_reservation_base_capacity())} before multipliers`;
         case "earth_up001":
             return `Currently +${format_number(STONE_CARVING_EXP_PERCENT_PER_LEVEL * get_total_rune_levels())}% rune exp`;
         case "earth_up002":
-            return `Currently up to ${format_number(get_lattice_cap())} grown crystals`;
+            return `Currently 1 each ${format_trimmed(get_crystal_growth_period_s(), 2)} seconds, up to ${format_number(get_lattice_cap())} grown`;
         case "fire_up002":
             return `Currently ×${format_number(get_thermal_pressure_unleash_multiplier(), 2)}`;
         case "fire_up001": {

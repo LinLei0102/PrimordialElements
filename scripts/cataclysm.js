@@ -158,7 +158,7 @@ const ALIGNMENT_DESCRIPTIONS = {
     fire: "Fast<br>Burst",
     earth: "Steady<br>Crystals",
     air: "Steady<br>Combos",
-    water: "Slow<br>Growth",
+    water: "Steady<br>Volume",
 };
 
 cataclysm_choices_element.innerHTML = ALIGNMENTS.map(name =>

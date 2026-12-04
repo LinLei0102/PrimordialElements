@@ -15,8 +15,8 @@ const TRIBUTE_3_AIR_COOLDOWN_PER_LEVEL = 0.99;
 const TRIBUTE_1_FIRE_CORE_PER_SEC = 10;
 const TRIBUTE_1_FIRE_POWER_PER_CORE_RATE = 40;
 const TRIBUTE_1_WATER_CAPACITY_MULTIPLIER = 2;
-const TRIBUTE_1_WATER_POWER_GATHERED_DIVISOR = 1e5;
-const TRIBUTE_1_WATER_POWER_ROOT = 4;
+const TRIBUTE_1_WATER_POWER_CAPACITY_DIVISOR = 4e4;
+const TRIBUTE_1_WATER_POWER_ROOT = 3;
 const TRIBUTE_1_EARTH_CRYSTAL_MULTIPLIER = 1.1;
 const TRIBUTE_1_EARTH_POWER_CRYSTAL_DIVISOR = 50;
 const TRIBUTE_1_AIR_TICK_CAP_MULTIPLIER = 1.5;
@@ -25,7 +25,7 @@ const TRIBUTE_1_TEXTS = {
     air: {bonus: `×${TRIBUTE_1_AIR_TICK_CAP_MULTIPLIER} max ticks/sec`, scaling: `×√(1 + max ticks/sec / ${TRIBUTE_1_AIR_POWER_PER_MAX_SPEED})`},
     fire: {bonus: `+${TRIBUTE_1_FIRE_CORE_PER_SEC} Core Essence/sec`, scaling: `+100% per ${TRIBUTE_1_FIRE_POWER_PER_CORE_RATE} Core Essence/sec`},
     earth: {bonus: `×${TRIBUTE_1_EARTH_CRYSTAL_MULTIPLIER} crystals`, scaling: `×√(1 + crystals / ${TRIBUTE_1_EARTH_POWER_CRYSTAL_DIVISOR})`},
-    water: {bonus: `×${TRIBUTE_1_WATER_CAPACITY_MULTIPLIER} max Core Essence`, scaling: `×⁴√(1 + Core Essence gathered this Cataclysm / ${format_number(TRIBUTE_1_WATER_POWER_GATHERED_DIVISOR)})`},
+    water: {bonus: `×${TRIBUTE_1_WATER_CAPACITY_MULTIPLIER} max Core Essence`, scaling: `×∛(1 + max Core Essence / ${format_number(TRIBUTE_1_WATER_POWER_CAPACITY_DIVISOR)})`},
 };
 const TRIBUTE_4_TEXT = "Unlock 3 new upgrades";
 // the locked previews; complete ones show live values (tributes_render)
@@ -121,7 +121,7 @@ function get_tribute_1_power_multiplier() {
             // uncapped: a full core keeps its bonus instead of dropping to ×1
             return 1 + get_core_uncapped_rate() / TRIBUTE_1_FIRE_POWER_PER_CORE_RATE;
         case "water":
-            return Math.pow(1 + player.core_gathered / TRIBUTE_1_WATER_POWER_GATHERED_DIVISOR, 1 / TRIBUTE_1_WATER_POWER_ROOT);
+            return Math.pow(1 + get_core_capacity() / TRIBUTE_1_WATER_POWER_CAPACITY_DIVISOR, 1 / TRIBUTE_1_WATER_POWER_ROOT);
         case "earth":
             return Math.sqrt(1 + get_total_crystals() / TRIBUTE_1_EARTH_POWER_CRYSTAL_DIVISOR);
         case "air":

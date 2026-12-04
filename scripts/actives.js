@@ -82,8 +82,8 @@ function render_actives_core() {
     set_text(actives_core.rate_element, get_core_rate_text());
     actives_core.discharge_element.hidden = !is_unleash_available();
     if (!actives_core.discharge_element.hidden) {
-        actives_core.discharge_button.classList.toggle("is_held", is_unleash_held);
-        actives_core.discharge_button.disabled = !can_unleash() && !is_unleash_held;
+        actives_core.discharge_button.classList.toggle("is_held", is_unleash_pouring() && player.core_fill > 0);
+        actives_core.discharge_button.disabled = !can_unleash() && !is_unleash_pouring();
         set_html_if_changed(actives_core.unleash_text_element, get_unleash_text());
     }
 }

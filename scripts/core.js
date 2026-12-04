@@ -6,21 +6,20 @@ const core_frame_element = document.getElementById("core_frame");
 const core_fill_element = document.getElementById("core_fill");
 const core_amount_element = document.getElementById("core_amount_value");
 const core_rate_element = document.getElementById("core_rate");
-const core_gathered_element = document.getElementById("core_gathered");
 const core_hint_element = document.getElementById("core_hint");
 const core_formula_element = document.getElementById("core_formula");
 const core_frame_holder_element = document.getElementById("core_frame_holder");
 const CORE_FRAME_DIR = "assets/icons/cores/";
 const CORE_CAPACITY = 5e4;
 const AIR_CORE_BASE_PER_SEC = 20;
-const AIR_CORE_PER_TICK = 0.5;
+const AIR_CORE_PER_TICK = 0.4;
 const EARTH_CORE_BASE_PER_SEC = 20;
 const EARTH_CORE_PER_CRYSTAL = 0.4;
-// 20 × (1 + current Core Essence / 20K)^0.6
-const WATER_CORE_BASE_PER_SEC = 20;
+// 12 × (1 + max Core Essence / 20K)^0.6
+const WATER_CORE_BASE_PER_SEC = 12;
 const WATER_CORE_SCALE = 2e4;
 const WATER_CORE_EXPONENT = 0.6;
-const get_water_core_per_sec = () => WATER_CORE_BASE_PER_SEC * Math.pow(1 + player.core_fill / WATER_CORE_SCALE, WATER_CORE_EXPONENT);
+const get_water_core_per_sec = () => WATER_CORE_BASE_PER_SEC * Math.pow(1 + get_core_capacity() / WATER_CORE_SCALE, WATER_CORE_EXPONENT);
 // 5 × 13 / (13 - 12 × missing share): 5/s full, 65/s empty
 const FIRE_CORE_FULL_PER_SEC = 5;
 const FIRE_CORE_MISSING_BOOST = 12;
@@ -28,7 +27,7 @@ const FIRE_CORE_EMPTY_PER_SEC = FIRE_CORE_FULL_PER_SEC * (1 + FIRE_CORE_MISSING_
 const CORE_HINTS = {
     air: "Fills steadily, faster with Engine ticks",
     earth: "Fills steadily, faster while crystals are active",
-    water: "Fills faster the fuller it is",
+    water: "Fills steadily, faster the bigger it is",
     fire: "Fills faster the emptier it is",
 };
 
@@ -61,7 +60,7 @@ function get_core_formula_text() {
     const formulas = {
         air: `${AIR_CORE_BASE_PER_SEC} + ${AIR_CORE_PER_TICK} per Engine tick`,
         earth: `${EARTH_CORE_BASE_PER_SEC} + ${EARTH_CORE_PER_CRYSTAL} × crystals while crystals are active`,
-        water: `${WATER_CORE_BASE_PER_SEC} × (1 + Core Essence / ${format_number(WATER_CORE_SCALE)})^${WATER_CORE_EXPONENT}`,
+        water: `${WATER_CORE_BASE_PER_SEC} × (1 + max Core Essence / ${format_number(WATER_CORE_SCALE)})^${WATER_CORE_EXPONENT}`,
         fire: `${FIRE_CORE_FULL_PER_SEC} × ${1 + FIRE_CORE_MISSING_BOOST} / (${1 + FIRE_CORE_MISSING_BOOST} - ${FIRE_CORE_MISSING_BOOST} × ${format_number(Math.round(100 - get_core_fill_percent()))}% missing)`,
     };
     const formula = formulas[player.alignment];
@@ -77,14 +76,12 @@ function get_core_formula_text() {
 const SPREADING_ROOT = 4;
 const get_research_unleash_core_multiplier = () => is_node_researched("fire_1") ? Math.pow(get_unleash_power_multiplier(), 1 / SPREADING_ROOT) : 1;
 const get_core_gain_multiplier = () => get_fire_shard_core_rate_multiplier() * get_tribute_3_core_multiplier() * get_ignition_multiplier()
-    * get_research_unleash_core_multiplier() * get_recharge_core_multiplier();
+    * get_research_unleash_core_multiplier() * get_recharge_core_multiplier() * (1 + get_ebb_and_flow_core_percent() / 100);
 
 // every fill goes through here, so its multipliers speed up all of it
 function add_core_fill(amount) {
     const gain = amount > 0 ? amount * get_core_gain_multiplier() : amount;
-    const before = player.core_fill;
     player.core_fill = Math.min(get_core_capacity(), player.core_fill + gain);
-    player.core_gathered += Math.max(0, player.core_fill - before);
 }
 
 // the rate as if there were no cap: what a full core would still be gaining
@@ -149,7 +146,6 @@ function get_core_rate_text() {
 
 function reset_core() {
     player.core_fill = 0;
-    player.core_gathered = 0;
 }
 
 let is_core_section_shown = null; // null until the first render, which shows/hides without fading
@@ -208,11 +204,10 @@ function core_render() {
     core_fill_element.style.height = capacity ? (get_core_fill_height(player.core_fill / capacity) * 100).toFixed(2) + "%" : "0%";
     set_text(core_amount_element, capacity ? `${format_number(player.core_fill)}/${format_number(capacity)}` : "");
     set_text(core_rate_element, capacity ? get_core_rate_text() : "");
-    set_text(core_gathered_element, capacity && player.alignment === "water" ? `${format_number(player.core_gathered)} gathered this Cataclysm` : "");
     const hint = CORE_HINTS[player.alignment];
     set_html_if_changed(core_hint_element, hint ? `${hint}<br>Hold to unleash` : "");
     core_hint_element.hidden = !hint;
-    core_frame_holder_element.classList.toggle("is_held", is_unleash_held);
+    core_frame_holder_element.classList.toggle("is_held", is_unleash_pouring() && player.core_fill > 0);
     const formula_html = get_core_formula_text();
     if (formula_html !== last_core_formula_html) {
         last_core_formula_html = formula_html;

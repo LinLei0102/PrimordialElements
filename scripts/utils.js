@@ -101,6 +101,9 @@ function format_number(value, decimals = 0) {
     return (Math.floor(scaled * factor) / factor).toFixed(suffix_decimals) + NUMBER_SUFFIXES[tier];
 }
 
+// format_number without trailing zeros: 16.00 → 16, 3.60 → 3.6
+const format_trimmed = (value, decimals) => format_number(value, decimals).replace(/\.0+$|(\.\d*?)0+$/, "$1");
+
 let sim_time_ms = null; // set while replaying missed time
 let catch_up_reached_ms = null; // how far a sliced catch-up has replayed, so a save made meanwhile is stamped with it
 

@@ -60,7 +60,6 @@ const player = {
     cataclysms_by_alignment: {fire: 0, earth: 0, air: 0, water: 0},
     condenses: 0,
     core_fill: 0,
-    core_gathered: 0, // never lowered by unleashing
     unleashed: 0,
     best_unleashed: 0,
     quintessence: 0, // never reset

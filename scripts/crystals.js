@@ -138,7 +138,7 @@ function monitor_crystals() {
 
 let crystal_growth_timer = null;
 const CRYSTAL_GROWTH_PERIOD_S = 60;
-const get_crystal_growth_period_s = () => CRYSTAL_GROWTH_PERIOD_S / get_stability_multiplier();
+const get_crystal_growth_period_s = () => CRYSTAL_GROWTH_PERIOD_S / get_stability_multiplier() / get_geological_activity_multiplier();
 
 function set_growth_cooldown() {
     crystal_growth_timer = new Date(now_ms() + get_crystal_growth_period_s() * 1000);

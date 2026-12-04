@@ -10,9 +10,9 @@ const UNLEASH_BASE_HALF_LIFE_S = 30; // H
 const FIRE_UNLEASH_ACTIVATIONS_DIVISOR = 10;
 const get_fire_tribute_5_multiplier = () => 1 + Math.log10(1 + player.total_rune_activations / FIRE_UNLEASH_ACTIVATIONS_DIVISOR);
 const FIRE_TRIBUTE_5_FORMULA = `×(1 + log10(1 + all time rune activations / ${FIRE_UNLEASH_ACTIVATIONS_DIVISOR}))`;
-const WATER_UNLEASH_CORE_BASE = 5e4;
-const WATER_UNLEASH_LOG_BASE = 3;
-const EARTH_UNLEASH_POWER_UPGRADES_PER_DOUBLING = 200;
+const WATER_UNLEASH_CORE_BASE = 1e5;
+const WATER_UNLEASH_LOG_BASE = 5;
+const EARTH_UNLEASH_POWER_UPGRADES_DIVISOR = 100;
 const AIR_UNLEASH_TICKS_DIVISOR = 200;
 const get_air_tribute_5_multiplier = () => 1 + Math.sqrt(generator_speed / AIR_UNLEASH_TICKS_DIVISOR);
 const AIR_TRIBUTE_5_FORMULA = `×(1 + √(ticks/sec / ${AIR_UNLEASH_TICKS_DIVISOR}))`;
@@ -72,11 +72,11 @@ const get_best_unleash_power_multiplier = () => 1 + Math.pow(player.best_unleash
 const get_research_unleash_exp_multiplier = () => is_node_researched("origin") ? Math.sqrt(get_unleash_power_multiplier()) : 1;
 const TRIBUTE_5_DURATION_FACTORS = {
     water: () => 1 + Math.log(Math.max(1, get_core_capacity() / WATER_UNLEASH_CORE_BASE)) / Math.log(WATER_UNLEASH_LOG_BASE),
-    earth: () => 1 + get_power_upgrade_count() / EARTH_UNLEASH_POWER_UPGRADES_PER_DOUBLING,
+    earth: () => 1 + Math.sqrt(get_power_upgrade_count() / EARTH_UNLEASH_POWER_UPGRADES_DIVISOR),
 };
 const TRIBUTE_5_DURATION_FORMULAS = {
-    water: `×(1 + log₃(max Core Essence / ${format_number(WATER_UNLEASH_CORE_BASE)}))`,
-    earth: `×(1 + Power upgrades / ${EARTH_UNLEASH_POWER_UPGRADES_PER_DOUBLING})`,
+    water: `×(1 + log₅(max Core Essence / ${format_number(WATER_UNLEASH_CORE_BASE)}))`,
+    earth: `×(1 + √(Power upgrades / ${EARTH_UNLEASH_POWER_UPGRADES_DIVISOR}))`,
 };
 // slows both parts of the drain: B ÷ this, H × this
 function get_unleash_duration_multiplier() {
@@ -102,18 +102,15 @@ function get_unleash_seconds_left() {
 
 // for display, at the current fill; unleash() itself splits a pour by where it comes from
 function get_unleash_pour_multiplier() {
-    let multiplier = get_tribute_5_pour_multiplier();
+    let multiplier = get_tribute_5_pour_multiplier() * (1 + get_ebb_and_flow_unleash_percent() / 100);
     if (has_upgrade("fire_up002") && player.core_fill < THERMAL_PRESSURE_CORE_SHARE * get_core_capacity()) {
         multiplier *= get_thermal_pressure_unleash_multiplier();
-    }
-    if (has_upgrade("water_up002") && player.core_fill > (1 - HIGH_TIDE_CORE_SHARE) * get_core_capacity()) {
-        multiplier *= get_high_tide_unleash_multiplier();
     }
     return multiplier;
 }
 
-// amount: taken from the top of the Core (call before lowering core_fill). Thermal Pressure and High Tide count
-// only the part of the pour from their band
+// amount: taken from the top of the Core (call before lowering core_fill). Thermal Pressure counts
+// only the part of the pour from its band
 function unleash(amount) {
     if (amount <= 0) {
         return;
@@ -126,10 +123,7 @@ function unleash(amount) {
     if (has_upgrade("fire_up002")) {
         counted += overlap(0, THERMAL_PRESSURE_CORE_SHARE * capacity) * (get_thermal_pressure_unleash_multiplier() - 1);
     }
-    if (has_upgrade("water_up002")) {
-        counted += overlap((1 - HIGH_TIDE_CORE_SHARE) * capacity, capacity) * (get_high_tide_unleash_multiplier() - 1);
-    }
-    player.unleashed += counted * get_tribute_5_pour_multiplier();
+    player.unleashed += counted * get_tribute_5_pour_multiplier() * (1 + get_ebb_and_flow_unleash_percent() / 100);
     player.best_unleashed = Math.max(player.best_unleashed, player.unleashed);
 }
 
@@ -138,17 +132,16 @@ const AUTO_UNLEASH_FULL_PERCENTS = ["10", "25", "100"];
 const has_auto_unleash = () => has_remnant_upgrade("automate_4");
 const get_auto_unleash_mode = () => has_auto_unleash() ? player.auto_unleash_mode : "off";
 
+// ASAP pours like a held button (see unleash_tick); FULL unleashes in one go
+const is_unleash_pouring = () => (is_unleash_held || get_auto_unleash_mode() === "asap") && is_unleash_available();
+
 // runs before the core fills this tick, so FULL sees a full core
 function auto_unleash_tick() {
-    const mode = get_auto_unleash_mode();
     const capacity = get_core_capacity();
-    if (mode === "off" || !is_unleash_available() || is_unleash_held || !capacity || player.core_fill <= 0) {
+    if (get_auto_unleash_mode() !== "full" || !is_unleash_available() || is_unleash_held || !capacity || player.core_fill < capacity) {
         return;
     }
-    if (mode === "full" && player.core_fill < capacity) {
-        return;
-    }
-    const amount = mode === "full" ? capacity * Number(player.auto_unleash_full_percent) / 100 : player.core_fill;
+    const amount = capacity * Number(player.auto_unleash_full_percent) / 100;
     unleash(amount);
     player.core_fill -= amount;
 }
@@ -210,7 +203,7 @@ function unleash_tick(dt) {
     if (player.unleashed > 0) {
         player.unleashed = get_unleash_drained(player.unleashed, dt / 1000);
     }
-    if (is_unleash_held && is_unleash_available()) {
+    if (is_unleash_pouring()) {
         const amount = player.core_fill * Math.min(1, UNLEASH_POUR_PER_SEC * dt / 1000);
         unleash(amount);
         player.core_fill -= amount;
@@ -252,8 +245,8 @@ function unleash_render() {
     if (unleash_section_element.hidden) {
         return;
     }
-    unleash_button.classList.toggle("is_held", is_unleash_held);
-    unleash_button.disabled = !can_unleash() && !is_unleash_held;
+    unleash_button.classList.toggle("is_held", is_unleash_pouring() && player.core_fill > 0);
+    unleash_button.disabled = !can_unleash() && !is_unleash_pouring();
     set_html_if_changed(unleash_button.querySelector(".unleash_hint"), unleash_button.disabled ? UNLEASH_LOCKED_HINT : UNLEASH_HINT);
     set_html_if_changed(unleash_text_element, get_unleash_text(true));
 }

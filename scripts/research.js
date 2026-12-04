@@ -27,7 +27,7 @@ const RESEARCH_NODES = [
     {id: "merge_1", requires: ["fire_1", "earth_1"], shards: {}, elements: ["fire", "earth"], reach: [{type: "first_compress_shards", amount: 12}, {type: "crystals", amount: 2500}], name: "Forge",
         description: `Compress gives ${FORGE_SHARDS_PER_ORDER} ${shard_icon()} per ×10 Energy instead of ${CONDENSE_SHARDS_PER_ORDER}`},
     {id: "merge_2", requires: ["air_1", "water_1"],
-        shards: {}, elements: ["air", "water"], reach: [{type: "max_core", amount: 2e8}, {type: "ticks_per_sec", amount: 20000}], name: "Confluence",
+        shards: {}, elements: ["air", "water"], reach: [{type: "max_core", amount: 3e8}, {type: "ticks_per_sec", amount: 30000}], name: "Confluence",
         description: "Improve Unleash scaling based on time spent in current Cataclysm",
         get_current: () => `Currently (Unleashed / ${format_number(UNLEASH_SCALE)})^${format_number(get_unleash_exponent(), 3)}`},
     {id: "apex", requires: ["merge_1", "merge_2"], shards: {fire: 10, earth: 10, air: 10, water: 10}, reach: [], name: "Extension",

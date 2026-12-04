@@ -118,7 +118,6 @@ button, button>* {
     grid-column: 2;
     grid-row: 1;
 }
-
 #farm_button {
     grid-column: 2;
     grid-row: 2;
@@ -1160,7 +1159,10 @@ button:hover > .hover_hint,
     align-items: center;
     padding: 10px;
     /* no overflow: hidden, so hover details on the bottom lane aren't cut off */
+    /* break out of #extra_tabs (capped at 1600px) to 96% of the screen, centred */
     box-sizing: border-box;
+    width: 96vw;
+    margin-left: calc(50% - 48vw);
 }
 
 .rune_effect {
@@ -2489,10 +2491,6 @@ html.cataclysm_anim_playing #main_tabs {
 #core_rate {
     font-size: 14px;
     opacity: 0.8;
-}
-
-#core_gathered:empty {
-    display: none;
 }
 
 #core_glass {

@@ -340,7 +340,7 @@ const water_fill_effect = new RuneEffect("water_100", "water", LV100_LEVEL,
     },
     L => `Fill ${format_number(get_water_fill_percent(L), 1)}% of max Core Essence`);
 
-// through unleash(), so High Tide, Thermal Pressure and fire Tribute 5 still count
+// through unleash(), so Ebb and Flow, Thermal Pressure and fire Tribute 5 still count
 const fire_dump_effect = new RuneEffect("fire_100", "fire", LV100_LEVEL,
     L => `Unleash the whole Core, counting +${format_number(FIRE_DUMP_PERCENT_PER_LEVEL * L)}% [${FIRE_DUMP_PERCENT_PER_LEVEL}% × ${rune_icon("fire")}]`,
     {
