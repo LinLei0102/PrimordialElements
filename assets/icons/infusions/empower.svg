@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" style="color:#5fd068">
+  <title>Blessing of power</title>
+  <g fill="none" stroke="#5fd068" stroke-width="1.5" stroke-opacity="0.55" stroke-linecap="square"><path d="M4 14V4H14"/><path d="M50 4H60V14"/><path d="M60 50V60H50"/><path d="M14 60H4V50"/></g>
+  <g fill="none" stroke="#5fd068" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M20 48V19M13 26L20 19L27 26"/>
+    <path d="M44 48V19M37 26L44 19L51 26"/>
+  </g>
+</svg>

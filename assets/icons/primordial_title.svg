@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 596 164" width="596" height="164">
+  <title>Primordial Elements</title>
+  <defs>
+    <linearGradient id="g_title" gradientUnits="userSpaceOnUse" x1="28" y1="0" x2="568" y2="0"><stop offset="0.0" stop-color="#FFB04A"/><stop offset="0.18" stop-color="#FF4A1A"/><stop offset="0.38" stop-color="#7fd136"/><stop offset="0.62" stop-color="#b4e0ff"/><stop offset="0.82" stop-color="#4a8fe8"/><stop offset="1.0" stop-color="#2a3fe0"/></linearGradient>
+    <linearGradient id="g_fire" gradientUnits="userSpaceOnUse" x1="32" y1="6" x2="32" y2="58"><stop offset="0" stop-color="#FFB04A"/><stop offset="1" stop-color="#FF4A1A"/></linearGradient>
+    <linearGradient id="g_earth" gradientUnits="userSpaceOnUse" x1="32" y1="6" x2="32" y2="58"><stop offset="0" stop-color="#bff056"/><stop offset="1" stop-color="#4aa00f"/></linearGradient>
+    <linearGradient id="g_air" gradientUnits="userSpaceOnUse" x1="32" y1="6" x2="32" y2="58"><stop offset="0" stop-color="#b4e0ff"/><stop offset="1" stop-color="#4a8fe8"/></linearGradient>
+    <linearGradient id="g_water" gradientUnits="userSpaceOnUse" x1="32" y1="6" x2="32" y2="58"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#2a3fe0"/></linearGradient>
+    <symbol id="i_fire" viewBox="8 8 48 48" fill="none" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square">
+    <path d="M33.5 10L43.5 26L47.5 39L40.5 50L32.5 54L23.5 50L17.5 39L20 28L28 33L28.5 22L33.5 10Z" fill="url(#g_fire)" fill-opacity="0.14" stroke="none"/>
+    <path d="M33.5 10.5L43.5 26L47 39L40 50L32 54L24 50L17 39L20 28L27.5 32.5L28 22L33.5 10.5Z" stroke="url(#g_fire)"/>
+    <path d="M33.5 10.5L32.5 39L32 54.5M32.5 39H17M32.5 39H46.5" stroke="url(#g_fire)" stroke-width="1" stroke-opacity="0.75"/>
+    <g fill="url(#g_fire)" stroke="none"><rect x="32" y="9" width="3" height="3"/><rect x="42" y="25" width="3" height="3"/><rect x="45.5" y="37.5" width="3" height="3"/><rect x="38.5" y="48.5" width="3" height="3"/><rect x="30.5" y="52.5" width="3" height="3"/><rect x="22.5" y="48.5" width="3" height="3"/><rect x="15.5" y="37.5" width="3" height="3"/><rect x="18.5" y="26.5" width="3" height="3"/><rect x="26" y="31" width="3" height="3"/><rect x="26.5" y="20.5" width="3" height="3"/></g>
+    </symbol>
+    <symbol id="i_earth" viewBox="8 8 48 48" fill="none" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square">
+    <path d="M32 10 L51 21 L51 43 L32 54 L13 43 L13 21 Z" fill="url(#g_earth)" fill-opacity="0.14" stroke="url(#g_earth)"/>
+    <path d="M32 32 L13 21 M32 32 L51 21 M32 32 L32 54" stroke="url(#g_earth)"/>
+    <path d="M32 10 L32 32 M13 21 L51 21 M22.5 37.5 L22.5 48.5 M41.5 37.5 L41.5 48.5" stroke="url(#g_earth)" stroke-width="1" stroke-opacity="0.6"/>
+    <g fill="url(#g_earth)" stroke="none"><rect x="30.5" y="8.5" width="3" height="3"/><rect x="49.5" y="19.5" width="3" height="3"/><rect x="49.5" y="41.5" width="3" height="3"/><rect x="30.5" y="52.5" width="3" height="3"/><rect x="11.5" y="41.5" width="3" height="3"/><rect x="11.5" y="19.5" width="3" height="3"/><rect x="30.5" y="30.5" width="3" height="3"/></g>
+    </symbol>
+    <symbol id="i_air" viewBox="8 8 48 48" fill="none" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square">
+    <path d="M12 22 L25.33 12 L38.67 22 L52 12 M12 37 L25.33 27 L38.67 37 L52 27 M12 52 L25.33 42 L38.67 52 L52 42" stroke="url(#g_air)"/>
+    <g fill="url(#g_air)" stroke="none"><rect x="10.5" y="20.5" width="3" height="3"/><rect x="23.83" y="10.5" width="3" height="3"/><rect x="37.17" y="20.5" width="3" height="3"/><rect x="50.5" y="10.5" width="3" height="3"/><rect x="10.5" y="35.5" width="3" height="3"/><rect x="23.83" y="25.5" width="3" height="3"/><rect x="37.17" y="35.5" width="3" height="3"/><rect x="50.5" y="25.5" width="3" height="3"/><rect x="10.5" y="50.5" width="3" height="3"/><rect x="23.83" y="40.5" width="3" height="3"/><rect x="37.17" y="50.5" width="3" height="3"/><rect x="50.5" y="40.5" width="3" height="3"/></g>
+    </symbol>
+    <symbol id="i_water" viewBox="8 8 48 48" fill="none" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square">
+    <path d="M32 10 L43 28 L46 38 L41 48 L32 53 L23 48 L18 38 L21 28 Z" fill="url(#g_water)" fill-opacity="0.14" stroke="url(#g_water)"/>
+    <path d="M21 38 L26.5 34 L32 38 L37.5 34 L43 38" stroke="url(#g_water)"/>
+    <path d="M32 10 L32 53 M21 28 L43 28 M25 45 L28.5 42 L32 45 L35.5 42 L39 45" stroke="url(#g_water)" stroke-width="1" stroke-opacity="0.6"/>
+    <g fill="url(#g_water)" stroke="none"><rect x="30.5" y="8.5" width="3" height="3"/><rect x="41.5" y="26.5" width="3" height="3"/><rect x="44.5" y="36.5" width="3" height="3"/><rect x="39.5" y="46.5" width="3" height="3"/><rect x="30.5" y="51.5" width="3" height="3"/><rect x="21.5" y="46.5" width="3" height="3"/><rect x="16.5" y="36.5" width="3" height="3"/><rect x="19.5" y="26.5" width="3" height="3"/></g>
+    </symbol>
+    
+    <filter id="glow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- frame (like the 64px icons) -->
+  <g id="frame" opacity="0.35">
+    <rect x="4" y="4" width="588" height="156" fill="none" stroke="url(#g_title)" stroke-width="2"/>
+    <g fill="url(#g_title)"><rect x="2" y="2" width="4" height="4"/><rect x="590" y="2" width="4" height="4"/><rect x="2" y="158" width="4" height="4"/><rect x="590" y="158" width="4" height="4"/></g>
+  </g>
+
+  <!-- PRIMORDIAL -->
+  <g id="title" filter="url(#glow)">
+    <g fill="none" stroke="url(#g_title)" stroke-width="2.5" stroke-linejoin="miter" stroke-miterlimit="2" stroke-linecap="square">
+    <path id="t-P0" d="M28 88 L28 28 L58 28 L68 38 L68 48 L58 58 L28 58"/>
+    <path id="t-R6" d="M88 88 L88 28 L118 28 L128 38 L128 48 L118 58 L88 58 M108 58 L128 88"/>
+    <path id="t-I12" d="M148 28 L168 28 M158 28 L158 88 M148 88 L168 88"/>
+    <path id="t-M16" d="M188 88 L188 28 L208 58 L228 28 L228 88"/>
+    <path id="t-O22" d="M258 28 L278 28 L288 38 L288 78 L278 88 L258 88 L248 78 L248 38 Z"/>
+    <path id="t-R28" d="M308 88 L308 28 L338 28 L348 38 L348 48 L338 58 L308 58 M328 58 L348 88"/>
+    <path id="t-D34" d="M368 28 L398 28 L408 38 L408 78 L398 88 L368 88 Z"/>
+    <path id="t-I40" d="M428 28 L448 28 M438 28 L438 88 M428 88 L448 88"/>
+    <path id="t-A44" d="M468 88 L468 48 L488 28 L508 48 L508 88 M468 68 L508 68"/>
+    <path id="t-L50" d="M528 28 L528 88 L568 88"/>
+    </g>
+    <g fill="url(#g_title)">
+      <rect x="25.75" y="25.75" width="4.5" height="4.5"/>
+      <rect x="25.75" y="55.75" width="4.5" height="4.5"/>
+      <rect x="25.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="85.75" y="25.75" width="4.5" height="4.5"/>
+      <rect x="85.75" y="55.75" width="4.5" height="4.5"/>
+      <rect x="85.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="105.75" y="55.75" width="4.5" height="4.5"/>
+      <rect x="125.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="145.75" y="25.75" width="4.5" height="4.5"/>
+      <rect x="145.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="155.75" y="25.75" width="4.5" height="4.5"/>
+      <rect x="155.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="165.75" y="25.75" width="4.5" height="4.5"/>
+      <rect x="165.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="185.75" y="25.75" width="4.5" height="4.5"/>
+      <rect x="185.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="205.75" y="55.75" width="4.5" height="4.5"/>
+      <rect x="225.75" y="25.75" width="4.5" height="4.5"/>
+      <rect x="225.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="305.75" y="25.75" width="4.5" height="4.5"/>
+      <rect x="305.75" y="55.75" width="4.5" height="4.5"/>
+      <rect x="305.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="325.75" y="55.75" width="4.5" height="4.5"/>
+      <rect x="345.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="365.75" y="25.75" width="4.5" height="4.5"/>
+      <rect x="365.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="425.75" y="25.75" width="4.5" height="4.5"/>
+      <rect x="425.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="435.75" y="25.75" width="4.5" height="4.5"/>
+      <rect x="435.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="445.75" y="25.75" width="4.5" height="4.5"/>
+      <rect x="445.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="465.75" y="65.75" width="4.5" height="4.5"/>
+      <rect x="465.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="485.75" y="25.75" width="4.5" height="4.5"/>
+      <rect x="505.75" y="65.75" width="4.5" height="4.5"/>
+      <rect x="505.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="525.75" y="25.75" width="4.5" height="4.5"/>
+      <rect x="525.75" y="85.75" width="4.5" height="4.5"/>
+      <rect x="565.75" y="85.75" width="4.5" height="4.5"/>
+    </g>
+  </g>
+
+  <!-- ELEMENTS + icons -->
+  <g id="subtitle">
+    <g fill="none" stroke="url(#g_title)" stroke-width="1" opacity="0.35"><path d="M28 123 H104.9 M491.1 123 H568"/></g>
+    <g fill="none" stroke="#e8e8e8" stroke-width="1.75" stroke-linejoin="miter" stroke-miterlimit="2" stroke-linecap="square">
+    <path id="s-E0" d="M208 111 L192 111 L192 135 L208 135 M192 123 L204 123"/>
+    <path id="s-L7" d="M220 111 L220 135 L236 135"/>
+    <path id="s-E14" d="M264 111 L248 111 L248 135 L264 135 M248 123 L260 123"/>
+    <path id="s-M21" d="M276 135 L276 111 L284 123 L292 111 L292 135"/>
+    <path id="s-E28" d="M320 111 L304 111 L304 135 L320 135 M304 123 L316 123"/>
+    <path id="s-N35" d="M332 135 L332 111 L348 135 L348 111"/>
+    <path id="s-T42" d="M360 111 L376 111 M368 111 L368 135"/>
+    <path id="s-S49" d="M404 111 L392 111 L388 115 L388 119 L392 123 L400 123 L404 127 L404 131 L400 135 L388 135"/>
+    </g>
+    <g fill="#e8e8e8">
+      <rect x="190.5" y="109.5" width="3" height="3"/>
+      <rect x="190.5" y="121.5" width="3" height="3"/>
+      <rect x="190.5" y="133.5" width="3" height="3"/>
+      <rect x="202.5" y="121.5" width="3" height="3"/>
+      <rect x="206.5" y="109.5" width="3" height="3"/>
+      <rect x="206.5" y="133.5" width="3" height="3"/>
+      <rect x="218.5" y="109.5" width="3" height="3"/>
+      <rect x="218.5" y="133.5" width="3" height="3"/>
+      <rect x="234.5" y="133.5" width="3" height="3"/>
+      <rect x="246.5" y="109.5" width="3" height="3"/>
+      <rect x="246.5" y="121.5" width="3" height="3"/>
+      <rect x="246.5" y="133.5" width="3" height="3"/>
+      <rect x="258.5" y="121.5" width="3" height="3"/>
+      <rect x="262.5" y="109.5" width="3" height="3"/>
+      <rect x="262.5" y="133.5" width="3" height="3"/>
+      <rect x="274.5" y="109.5" width="3" height="3"/>
+      <rect x="274.5" y="133.5" width="3" height="3"/>
+      <rect x="282.5" y="121.5" width="3" height="3"/>
+      <rect x="290.5" y="109.5" width="3" height="3"/>
+      <rect x="290.5" y="133.5" width="3" height="3"/>
+      <rect x="302.5" y="109.5" width="3" height="3"/>
+      <rect x="302.5" y="121.5" width="3" height="3"/>
+      <rect x="302.5" y="133.5" width="3" height="3"/>
+      <rect x="314.5" y="121.5" width="3" height="3"/>
+      <rect x="318.5" y="109.5" width="3" height="3"/>
+      <rect x="318.5" y="133.5" width="3" height="3"/>
+      <rect x="330.5" y="109.5" width="3" height="3"/>
+      <rect x="330.5" y="133.5" width="3" height="3"/>
+      <rect x="346.5" y="109.5" width="3" height="3"/>
+      <rect x="346.5" y="133.5" width="3" height="3"/>
+      <rect x="358.5" y="109.5" width="3" height="3"/>
+      <rect x="366.5" y="109.5" width="3" height="3"/>
+      <rect x="366.5" y="133.5" width="3" height="3"/>
+      <rect x="374.5" y="109.5" width="3" height="3"/>
+      <rect x="386.5" y="133.5" width="3" height="3"/>
+      <rect x="402.5" y="109.5" width="3" height="3"/>
+    </g>
+    <g id="icons" filter="url(#glow)">
+      <use href="#i_earth" x="150.4" y="110" width="26" height="26"/>
+      <use href="#i_fire" x="115.3" y="110" width="26" height="26"/>
+      <use href="#i_air" x="419.6" y="110" width="26" height="26"/>
+      <use href="#i_water" x="454.7" y="110" width="26" height="26"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+# 中间产物
+work/
+*.log
+
+# 本地原版备份（重新 git clone 上游即可得到）
+PE-original-backup/
+
+# 跟版检查拉下来的上游副本
+upstream/
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db

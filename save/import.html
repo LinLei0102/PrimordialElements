@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原初元素 · 残局存档导入</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#12100e;
+         color:#e8e2d8; font:15px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif; }
+  .card { width:min(760px,92vw); padding:26px 30px; border:1px solid #3a332b; border-radius:14px; background:#1a1714;
+          box-shadow:0 18px 50px rgba(0,0,0,.45); }
+  h1 { margin:0 0 4px; font-size:22px; }
+  .sub { margin:0 0 16px; color:#9a9086; font-size:13px; }
+  .status { padding:10px 12px; margin-bottom:16px; border-radius:8px; background:#221d19; border:1px solid #332c25; font-size:13px; }
+  .status b { color:#d8b46a; font-weight:600; }
+  .steps { margin:0 0 16px; padding-left:20px; color:#c8c0b4; font-size:14px; }
+  .steps li { margin:4px 0; }
+  .buttons { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+  button { padding:9px 16px; border-radius:8px; border:1px solid #4a4034; background:#241f1a; color:#e8e2d8; font:inherit; cursor:pointer; }
+  button:hover { background:#2e2721; }
+  button.primary { background:#7a4a1e; border-color:#a06a2c; color:#ffe9cc; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .note { color:#8a8178; font-size:12px; margin:6px 0 0; }
+  details { margin-top:12px; color:#b5ac9f; font-size:13px; }
+  summary { cursor:pointer; color:#d8b46a; }
+  code { background:#221d19; padding:1px 5px; border-radius:4px; font-size:12px; }
+  .warn { color:#e0a05a; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>原初元素 · 残局存档</h1>
+  <p class="sub">Primordial Elements · 简体中文汉化 · 上游 19d34a1 · 存档格式 version 1</p>
+  <div class="status" id="status">正在检测浏览器存储…</div>
+  <ol class="steps">
+    <li>页面会先把<b>你现有的存档复制到备份位</b>，再写入残局存档。</li>
+    <li>点「写入存档并进入游戏」，游戏默认显示简体中文。</li>
+    <li>想对照原文：进游戏 →「设置」标签页顶部 →「English」。</li>
+    <li>想回到自己的进度：点「还原我原来的存档」。</li>
+  </ol>
+  <div class="buttons">
+    <button class="primary" id="write">写入存档并进入游戏</button>
+    <button id="download">下载存档文件（.txt）</button>
+    <button id="restore">还原我原来的存档</button>
+  </div>
+  <p class="note">存档键 <code>primordial_elements_save</code>　备份键 <code>primordial_elements_save_backup_pezh</code>　语言键 <code>pe_zh_lang</code></p>
+  <details>
+    <summary>浏览器禁用了本地存储怎么办？（file:// 下部分浏览器会禁）</summary>
+    <ol>
+      <li>点「下载存档文件（.txt）」得到 <code>endgame-19d34a1.txt</code>；</li>
+      <li>用静态服务器打开游戏：项目根目录跑 <code>python -m http.server 8000</code>，访问 <code>http://localhost:8000/index.html</code>；</li>
+      <li>进游戏 → 设置 → <b>Import</b> → 选该 .txt → 确认覆盖。</li>
+    </ol>
+    <p class="warn">覆盖前请先在设置里 Export 一份自己的存档。</p>
+  </details>
+</div>
+<script id="pe-save-data" type="text/plain">eyJ2ZXJzaW9uIjoxLCJzYXZlZF9hdCI6MTc5NjQwOTc5MzQzOSwicGxheWVyIjp7ImVuZXJneSI6NTIxODIzOTA2LjQ5MTMyNDksImluY3JlbWVudHNfYm91Z2h0Ijo2MCwibWF4X3NwZWVkX2JvdWdodCI6MjAsInN0YXJ0X3NwZWVkX2JvdWdodCI6MjAsImNyeXN0YWxzX2JvdWdodCI6MjQwLCJleHRyYV9jcnlzdGFscyI6NiwiY3VycmVudF9nb2FsIjpudWxsLCJ1bmxvY2tlZF9nb2FscyI6WyJnbzAwMSIsImdvMDAyIiwiZ28wMDMiLCJnbzAwNCIsImdvMDA1IiwiZ28wMDEiXSwiZGVjcnlwdGVkX2dvYWxzIjpbImdvMDAxIiwiZ28wMDIiLCJnbzAwMyIsImdvMDA0IiwiZ28wMDUiLCJnbzAwMSJdLCJib3VnaHRfdXBncmFkZXMiOltdLCJidXlfbWF4X3VubG9ja2VkIjp0cnVlLCJydW5lcyI6eyJmaXJlIjp7ImxldmVsIjoxMiwicHJvZ3Jlc3MiOjY0MCwicmV2ZWFsZWRfZWZmZWN0cyI6OH0sImVhcnRoIjp7ImxldmVsIjoxMiwicHJvZ3Jlc3MiOjY0MCwicmV2ZWFsZWRfZWZmZWN0cyI6OH0sIndhdGVyIjp7ImxldmVsIjoxMiwicHJvZ3Jlc3MiOjY0MCwicmV2ZWFsZWRfZWZmZWN0cyI6OH0sImFpciI6eyJsZXZlbCI6MTIsInByb2dyZXNzIjo2NDAsInJldmVhbGVkX2VmZmVjdHMiOjh9fSwiYWlyX3RhcmdldCI6IndhdGVyIiwiYWlyX3N3aXRjaF9hdCI6MTc5NjQwOTgwNjgxOS45MTMzLCJhaXJfbmV4dF90YXJnZXQiOiJhaXIiLCJhY3RpdmF0aW9ucyI6e30sImNyeXN0YWxfc2tpcF9wcmltZWQiOjAsImFpcl9ydXNoX3VzZXMiOjAsIndhdGVyX2ViYiI6eyJzdGFydGVkX2F0IjoxNzk2NDA5NzkwOTU4LCJoYWxmX3BlcmlvZF9zIjoyNS41NTYwMjU5Mjc0NDk5NH0sImNhdGFjbHlzbV9zdGFydGVkX2F0IjoxNzk2NDA5Nzg4MjA2LCJydW5lX2FjdGl2YXRpb25fdGltZXMiOltdLCJ0b3RhbF9ydW5lX2FjdGl2YXRpb25zIjowLCJjYXRhY2x5c21fcnVuZV9hY3RpdmF0aW9ucyI6MCwiZW1wdHlfc2hhcmRzIjoyNjAwLCJoYXNfY29uZGVuc2VkIjp0cnVlLCJzdHVkeV90YXJnZXQiOm51bGwsImF1dG9fYWN0aXZlIjpudWxsLCJhdXRvX3VubGVhc2hfbW9kZSI6Im9mZiIsImF1dG9fdW5sZWFzaF9mdWxsX3BlcmNlbnQiOiIxMDAiLCJtYXhfZW5lcmd5X3RoaXNfcmVzZXQiOjUyMTgyMzkwNi40OTEzMjQ5LCJtYXhfZW5lcmd5X3RoaXNfY2F0YWNseXNtIjo1MjE4MjM5MDYuNDkxMzI0OSwiZW5lcmd5X2Vhcm5lZF90aGlzX2NhdGFjbHlzbSI6NTIxODIzOTA2LjQ5MTMyNDksImVsZW1lbnRhbF9zaGFyZHMiOnsiZmlyZSI6MTQwLCJlYXJ0aCI6MTEwLCJhaXIiOjk1LCJ3YXRlciI6ODV9LCJyZWFsbV9yZW1uYW50cyI6MTgwMDAsInRvdGFsX3JlYWxtX3JlbW5hbnRzIjoyNjAwMCwicmVtbmFudF91cGdyYWRlcyI6WyJleHBlZGl0ZV8xIiwiZXhwZWRpdGVfMiIsImV4cGVkaXRlXzMiLCJleHBlZGl0ZV80IiwiYXV0b21hdGVfMSIsImF1dG9tYXRlXzIiLCJhdXRvbWF0ZV8zIiwiYXV0b21hdGVfNCIsImV4cGFuZF8xIiwiZXhwYW5kXzIiLCJleHBhbmRfMyIsImV4cGFuZF80Il0sInNlZW5fYWZmb3JkYWJsZV9yZW1uYW50cyI6W10sInJlc2VhcmNoZWRfbm9kZXMiOlsib3JpZ2luIiwiZmlyZV8xIiwiZWFydGhfMSIsImFpcl8xIl0sInJldmVhbGVkX3Jlc2VhcmNoIjpbIm9yaWdpbiIsImZpcmVfMSIsImVhcnRoXzEiLCJhaXJfMSIsIndhdGVyXzEiLCJtZXJnZV8xIiwibWVyZ2VfMiIsImFwZXgiXSwiZGVjcnlwdGVkX3Jlc2VhcmNoIjpbIm9yaWdpbiIsImZpcmVfMSIsImVhcnRoXzEiLCJhaXJfMSIsIndhdGVyXzEiLCJtZXJnZV8xIiwibWVyZ2VfMiIsImFwZXgiXSwiYWxsX3RpbWVfYmVzdCI6eyJlbmVyZ3lfaW5fY2F0YWNseXNtIjo1MjE4MjM5MDYuNDkxMzI0OSwidGlja3NfcGVyX3NlYyI6ODQ1LjUxNzc1MDAwMDAwMDIsInJ1bmVfbGV2ZWxzIjp7ImZpcmUiOjEyLCJlYXJ0aCI6MTIsImFpciI6MTIsIndhdGVyIjoxMn0sImZpcnN0X2NvbXByZXNzX3NoYXJkcyI6MCwiY3J5c3RhbHMiOjQ4MywibWF4X2NvcmUiOjMzNDE2MzcuMDAwMDAwMDAwNX0sImF1dG9fYnV5Ijp7InBvd2VyIjpmYWxzZSwibWF4X3NwZWVkIjpmYWxzZSwibWluX3NwZWVkIjpmYWxzZSwiY3J5c3RhbHMiOmZhbHNlLCJ1cGdyYWRlcyI6ZmFsc2UsImluZnVzaW9ucyI6ZmFsc2V9LCJmZWF0cyI6WyJmZTAwMSIsImZlMDAyIiwiZmUwMDMiLCJmZTAwNCIsImZlMDA1IiwiZmUwMDYiLCJmZTAwNyIsImZlMDA4Il0sImJvdWdodF9iYXNpY3NfdGhpc19jYXRhY2x5c20iOnRydWUsImRlY3J5cHRlZF9mZWF0cyI6WyJmZTAwMSIsImZlMDAyIiwiZmUwMDMiLCJmZTAwNCIsImZlMDA1IiwiZmUwMDYiLCJmZTAwNyIsImZlMDA4Il0sImVhcnRoX2ZvY3VzIjp7InRhcmdldCI6ImVhcnRoIiwic3dpdGNoX2F0IjowfSwiYWxpZ25tZW50IjoiZmlyZSIsInRpbWVfcGxheWVkX21zIjo1MjA0LCJjYXRhY2x5c21zIjozLCJjYXRhY2x5c21zX2J5X2FsaWdubWVudCI6eyJmaXJlIjoyLCJlYXJ0aCI6MSwiYWlyIjowLCJ3YXRlciI6MH0sImNvbmRlbnNlcyI6NiwiY29yZV9maWxsIjo5NTA4Ni45OTYzMjU2Njg5OCwidW5sZWFzaGVkIjowLCJiZXN0X3VubGVhc2hlZCI6NjAwMCwicXVpbnRlc3NlbmNlIjo0MjAwLjU4OTQ4MzAwNzk5MiwiaW5mdXNpb25fbGV2ZWxzIjp7ImVtcG93ZXIiOjUsInF1aWNrZW4iOjUsImV4cGFuZCI6NSwiZXRjaCI6NSwicmVjaGFyZ2UiOjV9LCJ0cmlidXRlcyI6WzEwLDEwLDEwLDEwLDEwXSwidHJpYnV0ZXNfdW5sb2NrZWQiOnsiZmlyZSI6MTIsImVhcnRoIjoxMiwiYWlyIjoxMiwid2F0ZXIiOjEyfX19</script>
+<script>
+(function () {
+  "use strict";
+  var SAVE_KEY = "primordial_elements_save";
+  var BACKUP_KEY = "primordial_elements_save_backup_pezh";
+  var LANG_KEY = "pe_zh_lang";
+  var DATA = (document.getElementById("pe-save-data").textContent || "").trim();
+  var storage = null;
+  try { localStorage.setItem("__pe_probe__", "1"); localStorage.removeItem("__pe_probe__"); storage = localStorage; } catch (e) { storage = null; }
+  var statusEl = document.getElementById("status");
+  function kb(s) { return (s ? s.length : 0) + " 字节"; }
+  function render() {
+    if (!storage) {
+      statusEl.innerHTML = '<span class="warn">这个浏览器禁止了本地存储</span>，无法直接写入。请点「下载存档文件」，再用游戏内 设置 → Import 导入（见下方说明）。';
+      document.getElementById("write").disabled = true;
+      document.getElementById("restore").disabled = true;
+      return;
+    }
+    var cur = storage.getItem(SAVE_KEY), bak = storage.getItem(BACKUP_KEY);
+    statusEl.innerHTML = "当前存档：<b>" + (cur ? kb(cur) : "无") + "</b>　已有备份：" + (bak ? "<b>" + kb(bak) + "</b>" : "无（首次导入自动创建）") + "　待写入：<b>" + kb(DATA) + "</b>";
+    document.getElementById("restore").disabled = !bak;
+  }
+  document.getElementById("write").addEventListener("click", function () {
+    if (!storage) return;
+    var cur = storage.getItem(SAVE_KEY);
+    if (cur && !storage.getItem(BACKUP_KEY)) storage.setItem(BACKUP_KEY, cur);
+    try { storage.setItem(SAVE_KEY, DATA); storage.setItem(LANG_KEY, "zh"); }
+    catch (e) { statusEl.textContent = "写入失败：" + e.message; return; }
+    location.href = "../index.html";
+  });
+  document.getElementById("download").addEventListener("click", function () {
+    var blob = new Blob([DATA], { type: "text/plain" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "endgame-19d34a1.txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+  document.getElementById("restore").addEventListener("click", function () {
+    if (!storage) return;
+    var bak = storage.getItem(BACKUP_KEY);
+    if (!bak) { statusEl.textContent = "没有可还原的备份。"; return; }
+    if (!confirm("把备份写回存档位？当前进度会被替换。")) return;
+    storage.setItem(SAVE_KEY, bak);
+    storage.removeItem(BACKUP_KEY);
+    statusEl.innerHTML = "已还原你原来的存档，可以关掉本页继续游戏了。";
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>Achievement frame</title>
+  <defs>
+    <linearGradient id="gold_frame" gradientUnits="userSpaceOnUse" x1="32" y1="4" x2="32" y2="60"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.5" stop-color="#ffc928"/><stop offset="1" stop-color="#c98a00"/></linearGradient>
+    <radialGradient id="halo_frame" gradientUnits="userSpaceOnUse" cx="32" cy="34" r="28"><stop offset="0" stop-color="#ffd54a" stop-opacity="0.28"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" fill="url(#halo_frame)" stroke="url(#gold_frame)" stroke-width="2"/>
+  <g fill="url(#gold_frame)"><rect x="2" y="2" width="4" height="4"/><rect x="58" y="58" width="4" height="4"/><rect x="2" y="58" width="4" height="4"/><rect x="58" y="2" width="4" height="4"/></g>
+</svg>
